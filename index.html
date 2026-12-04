@@ -91,6 +91,8 @@ button.btn{font:inherit;font-size:15px;font-weight:500;background:none;cursor:po
 .g0 .lvl{stroke-width:1.6}
 .g0 .dn{fill:var(--acc);fill-opacity:.16}
 .ax{stroke:var(--dmut);stroke-width:1;fill:none}
+.specbtn{font:inherit;color:var(--dink);background:none;border:0;padding:2px 0;margin-left:4px;cursor:pointer;text-decoration:underline;text-decoration-color:var(--drule);text-underline-offset:3px}
+.specbtn:hover{text-decoration-color:currentColor}
 .ghost{stroke:var(--dmut);stroke-dasharray:3 5}
 .lb{font:italic 15px "STIX Two Text","Times New Roman",serif;fill:var(--dmut);paint-order:stroke;stroke:var(--deep);stroke-width:4px}
 .an{font:14px Inter,sans-serif;fill:var(--dmut);paint-order:stroke;stroke:var(--deep);stroke-width:4px}
@@ -269,8 +271,8 @@ address{font-style:normal;line-height:1.7}
       </div>
     </div>
     <figure class="spec">
-      <div class="fig"><svg id="spec" role="img" aria-label="Energy levels of the one-dimensional Dirac oscillator: particle levels above the gap starting at plus m c squared, antiparticle levels below starting one step lower, each drawn with its probability density."></svg></div>
-      <figcaption>The one-dimensional Dirac oscillator, <i>E</i> = ±<i>mc</i>²√(1 + 2<i>nħω</i>/<i>mc</i>²), drawn with each level's probability density. The ground state at +<i>mc</i>² has no negative-energy partner.</figcaption>
+      <div class="fig"><svg id="spec" role="img" aria-label="Energy levels of the one-dimensional Dirac oscillator: particle levels above the gap starting at plus m c squared, antiparticle levels below starting one step lower, each drawn with its wavefunction oscillating in time."></svg></div>
+      <figcaption>The one-dimensional Dirac oscillator, <i>E</i> = ±<i>mc</i>²√(1 + 2<i>nħω</i>/<i>mc</i>²). Each level is drawn with its wavefunction, which oscillates at the angular frequency |<i>E</i>|/<i>ħ</i>. The ground state at +<i>mc</i>² has no negative-energy partner. <button type="button" class="specbtn" id="specbtn">Pause animation</button></figcaption>
     </figure>
   </div>
   <div class="metrics">
@@ -651,34 +653,47 @@ if(C.length){
 const navLinks=new Map([...document.querySelectorAll('.nav a.l')].map(a=>[a.getAttribute('href').slice(1),a]));
 const navObs=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){navLinks.forEach(a=>a.removeAttribute('aria-current'));navLinks.get(e.target.id)?.setAttribute('aria-current','true')}},{rootMargin:'-40% 0px -55% 0px'});
 for(const s of document.querySelectorAll('main section[id]'))navObs.observe(s);
-const svg=$('#spec');let first=true;
+const svg=$('#spec'),sbtn=$('#specbtn');let first=true,lvls=[];
 const herm=(N,x)=>{const f=[Math.PI**-0.25*Math.exp(-(x**2)/2)];f[1]=Math.SQRT2*x*f[0];for(let n=1;n<N;n++)f[n+1]=Math.sqrt(2/(n+1))*x*f[n]-Math.sqrt(n/(n+1))*f[n-1];return f};
+// Each level shows Re[psi(x) e^{-iEt/hbar}] of its large spinor component: f_n for particles, f_(n-1) for antiparticles.
+const RM=matchMedia('(prefers-reduced-motion: reduce)'),W0=2*Math.PI/3.6;
+let tAcc=0,tLast=null,raf=0,paused=false,seen=true;
+const frame=()=>{const ph=tAcc*W0;for(const l of lvls){const c=Math.cos(l.om*ph),p=l.px;let d=`M${p[0]} ${l.ys}`;for(let i=0;i<p.length;i++)d+=`L${p[i]} ${(l.y-l.a[i]*c).toFixed(1)}`;l.el.setAttribute('d',d+`L${p[p.length-1]} ${l.ys}Z`)}};
 const drawSpec=()=>{
   const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
   const nar=W<520,N=nar?5:6,lam=.5,Em=Math.sqrt(1+2*N*lam)+.14,pad=12;
   const ax=nar?48:64,x0=ax+(nar?52:68),y=E=>H/2-E*(H/2-pad)/Em;
   const en=n=>Math.sqrt(1+2*n*lam);
   const span=W-x0,xc=x0+span*.5,half=Math.min(span*.44,320),xm=Math.sqrt(2*N+1)+1.7;
-  const K=96,xs=[],hs=[];for(let i=0;i<=K;i++){const x=-xm+2*xm*i/K;xs.push(x);hs.push(herm(N,x))}
-  const X=x=>xc+x/xm*half;
+  const K=96,px=[],hs=[];for(let i=0;i<=K;i++){const x=-xm+2*xm*i/K;px.push((xc+x/xm*half).toFixed(1));hs.push(herm(N,x))}
   let o=`<line class="ax" x1="${ax}" y1="${H-6}" x2="${ax}" y2="8"/><path class="ax" d="M${ax-5} 17L${ax} 7L${ax+5} 17"/><text class="lb" x="${ax-12}" y="22" text-anchor="end">E</text>`;
   for(const [E,t] of [[1,'mc²'],[-1,'−mc²']])o+=`<line class="ax" x1="${ax-5}" x2="${ax}" y1="${y(E)}" y2="${y(E)}"/><text class="lb" x="${ax-10}" y="${y(E)+5}" text-anchor="end">${t}</text>`;
   o+=`<line class="ghost" x1="${x0}" x2="${W}" y1="${y(-1)}" y2="${y(-1)}"/><text class="an" x="${x0+8}" y="${y(-1)-9}">no state at −mc²</text>`;
   const lv=[];for(let n=0;n<=N;n++)lv.push([n,1]);for(let n=1;n<=N;n++)lv.push([n,-1]);
+  lvls=[];
   for(const [n,s] of lv){
-    const E=s*en(n),yl=y(E),r2=n?2*n*lam/((E+1)**2):0;
-    const gap=Math.abs(y(s*en(n<N?n+1:n-1))-yl);
-    const rho=hs.map(f=>(f[n]**2+(n?r2*f[n-1]**2:0))/(1+r2)),mx=Math.max(...rho),A=.82*gap/mx;
-    let d=`M${X(xs[0]).toFixed(1)} ${yl.toFixed(1)}`;
-    rho.forEach((v,i)=>{d+=`L${X(xs[i]).toFixed(1)} ${(yl-s*v*A).toFixed(1)}`});
-    d+=`L${X(xs[K]).toFixed(1)} ${yl.toFixed(1)}Z`;
+    const yl=y(s*en(n));
+    const nb=s>0?[n<N?y(en(n+1)):null,n>0?y(en(n-1)):y(-1)]:[n>1?y(-en(n-1)):y(-1),n<N?y(-en(n+1)):null];
+    const gp=Math.min(...nb.filter(v=>v!=null).map(v=>Math.abs(v-yl)));
+    const w=hs.map(f=>f[s>0?n:n-1]),A=.46*gp/Math.max(...w.map(Math.abs));
+    lvls.push({y:yl,ys:yl.toFixed(1),a:w.map(v=>v*A),om:en(n),px});
     const lab=n<=3?`<text class="lb" x="${x0-10}" y="${yl+5}" text-anchor="end">${n===(s>0?0:1)?'n = ':''}${n}</text>`:'';
-    o+=`<g class="lv${s<0?' q':''}${s>0&&n===0?' g0':''}" style="--i:${n}"><path class="dn" d="${d}"/><line class="lvl" x1="${x0}" x2="${W}" y1="${yl.toFixed(1)}" y2="${yl.toFixed(1)}"/>${lab}</g>`;
+    o+=`<g class="lv${s<0?' q':''}${s>0&&n===0?' g0':''}" style="--i:${n}"><path class="dn"/><line class="lvl" x1="${x0}" x2="${W}" y1="${yl.toFixed(1)}" y2="${yl.toFixed(1)}"/>${lab}</g>`;
   }
   svg.innerHTML=o;
+  svg.querySelectorAll('.dn').forEach((el,i)=>{lvls[i].el=el});
+  frame();
   if(first){first=false;svg.classList.add('anim');setTimeout(()=>svg.classList.remove('anim'),1600)}
 };
+const tick=now=>{if(tLast!=null)tAcc+=Math.min(now-tLast,100)/1000;tLast=now;frame();raf=requestAnimationFrame(tick)};
+const run=()=>{const go=!paused&&seen&&!RM.matches&&!document.hidden;if(go&&!raf){tLast=null;raf=requestAnimationFrame(tick)}else if(!go&&raf){cancelAnimationFrame(raf);raf=0}};
+new IntersectionObserver(es=>{seen=es[es.length-1].isIntersecting;run()}).observe(svg);
+document.addEventListener('visibilitychange',run);
+sbtn.hidden=RM.matches;
+RM.addEventListener?.('change',()=>{sbtn.hidden=RM.matches;run()});
+sbtn.addEventListener('click',()=>{paused=!paused;sbtn.textContent=paused?'Play animation':'Pause animation';run()});
 const specObs=new ResizeObserver(drawSpec);specObs.observe(svg);
+run();
 }
 </script>
 </body>
