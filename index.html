@@ -353,6 +353,15 @@ h2::after{content:'';display:block;width:44px;height:2px;background:var(--gold);
 .visit-totals b{color:var(--acc);font-size:19px;font-weight:600;font-variant-numeric:tabular-nums}
 .visit-totals span+span{border-inline-start:1px solid var(--drule);padding-inline-start:22px}
 @media print{.visit-totals{display:none!important}}
+
+/* Voluntary academic guestbook */
+.visitor-book .guestbook-kicker{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin-bottom:8px}
+.visitor-book .guestbook-intro{max-width:64em;color:var(--dmut);margin-bottom:22px}
+.visitor-book .guest-consent{grid-column:1/-1;display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.55;color:var(--dink)}
+.visitor-book .guest-consent input{flex:0 0 18px;width:18px;height:18px;margin:4px 0 0;accent-color:var(--acc)}
+.visitor-book .contact-note a{color:var(--dink)}
+@media print{.visitor-book,.guestbook-shortcut{display:none!important}}
+
 </style>
 </head>
 <body>
@@ -392,6 +401,7 @@ h2::after{content:'';display:block;width:44px;height:2px;background:var(--gold);
         <a class="btn" href="https://www.researchgate.net/profile/Abdelmalek-Boumali" rel="noopener">ResearchGate</a>
         <a class="btn" href="https://zbmath.org/authors/?q=ai%3Aboumali.abdelmalek" rel="noopener">zbMATH Open</a>
         <a class="btn contact-shortcut" href="#email-box"><span aria-hidden="true">✉</span> Contact for collaboration</a>
+        <a class="btn guestbook-shortcut" href="#visitor-book">Sign the academic guestbook</a>
         <button type="button" class="btn pdf" id="pdf" data-host hidden>Save as PDF</button>
       </div>
       <div class="visit-totals" aria-label="Website visit counts" aria-live="polite">
@@ -704,6 +714,27 @@ h2::after{content:'';display:block;width:44px;height:2px;background:var(--gold);
       <div class="contact-field full"><label for="contact-message">Message *</label><textarea id="contact-message" name="message" rows="6" maxlength="10000" required placeholder="Describe your proposed collaboration or ask your question here."></textarea></div>
       <div class="contact-actions"><button class="send-email" type="submit">✉ Send message</button><a class="btn" href="mailto:abdelmalek.boumali@univ-tebessa.dz,boumali.abdelmalek@gmail.com">Use your email application instead</a></div>
       <p class="contact-note" id="contact-help">* Required fields. No email application or account registration is needed. After clicking Send message, follow any anti-spam verification steps; FormSubmit will display a confirmation page after a successful submission. Your name, email address and message are processed by the third-party service FormSubmit for delivery to both email addresses. The service may retain submissions for 30 days. Please do not include confidential or sensitive information. <a href="https://formsubmit.co/privacy" rel="noopener noreferrer" target="_blank">FormSubmit privacy policy</a>.</p>
+    </form>
+  </div>
+  <div class="contact-box visitor-book" id="visitor-book" aria-labelledby="visitor-book-title">
+    <p class="guestbook-kicker">Academic connections</p>
+    <h3 id="visitor-book-title">Academic visitor book</h3>
+    <p class="guestbook-intro">Thank you for visiting my academic website. Researchers, colleagues and students are welcome to introduce themselves. Signing this guestbook is entirely optional; you can browse all pages without registering. Your entry will be delivered privately by email and will not appear on this website.</p>
+    <form id="visitor-book-form" class="contact-form" action="https://formsubmit.co/boumali.abdelmalek@gmail.com" method="post" aria-describedby="visitor-book-help">
+      <input type="hidden" name="_cc" value="abdelmalek.boumali@univ-tebessa.dz">
+      <input type="hidden" name="_subject" value="New academic visitor book entry">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_captcha" value="true">
+      <input type="text" name="_honey" hidden tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="contact-field"><label for="guest-name">Full name *</label><input id="guest-name" name="name" type="text" autocomplete="name" maxlength="120" required placeholder="Your full name"></div>
+      <div class="contact-field"><label for="guest-affiliation">University / institution (optional)</label><input id="guest-affiliation" name="institution" type="text" autocomplete="organization" maxlength="200" placeholder="Your university or research institute"></div>
+      <div class="contact-field"><label for="guest-country">Country (optional)</label><input id="guest-country" name="country" type="text" autocomplete="country-name" maxlength="100" placeholder="Your country"></div>
+      <div class="contact-field"><label for="guest-email">Academic email (optional)</label><input id="guest-email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@university.edu"></div>
+      <div class="contact-field"><label for="guest-field">Research specialization (optional)</label><input id="guest-field" name="research_specialization" type="text" maxlength="200" placeholder="Your research interests"></div>
+      <div class="contact-field"><label for="guest-purpose">Purpose of visit (optional)</label><select id="guest-purpose" name="purpose_of_visit"><option value="">Select a purpose</option><option>Research collaboration</option><option>Publications and research data</option><option>Teaching and learning</option><option>Conference or seminar</option><option>General academic interest</option><option>Other</option></select></div>
+      <label class="guest-consent"><input type="checkbox" name="consent_to_email_delivery" value="Yes" required><span>I agree to send the information I have provided to the website owner by email using FormSubmit. *</span></label>
+      <div class="contact-actions"><button class="send-email" type="submit">Sign the visitor book</button></div>
+      <p class="contact-note" id="visitor-book-help">* Required to submit an entry. FormSubmit processes the submitted information and may retain it temporarily. Please do not include sensitive information. <a href="https://formsubmit.co/privacy" target="_blank" rel="noopener noreferrer">FormSubmit privacy policy</a>. This guestbook is separate from the aggregate visitor counters.</p>
     </form>
   </div>
   <footer class="foot">© 2026 Abdelmalek Boumali. Metrics and citation counts from Web of Science, 25 November 2026, and from Google Scholar, ResearchGate and Scopus, 4 December 2026; publication list updated 2 December 2026.<br><a class="back-top" href="#top">Back to top ↑</a></footer>
