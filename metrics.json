@@ -1,5 +1,24 @@
 {
   "schema_version": 1,
   "orcid": "0000-0003-2552-0427",
-  "sources": {}
+  "sources": {
+    "openalex": {
+      "author_id": "https://openalex.org/A5003338270",
+      "display_name": "Abdelmalek Boumali",
+      "h_index": 26,
+      "i10_index": 41,
+      "cited_by_count": 1755,
+      "works_count": 140,
+      "retrieved_at": "2026-12-05T21:20:06+00:00"
+    },
+    "orcid": {
+      "works_count": 80,
+      "retrieved_at": "2026-12-05T21:20:07+00:00"
+    },
+    "zenodo": {
+      "records_count": 0,
+      "recent": [],
+      "retrieved_at": "2026-12-05T21:20:07+00:00"
+    }
+  }
 }
