@@ -333,6 +333,26 @@ h2::after{content:'';display:block;width:44px;height:2px;background:var(--gold);
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 @media print{:root{color-scheme:light!important;--bg:#fff;--ink:#000;--mut:#333;--card:#fff;--rule:#ccc;--gold:#333}.hero,#review,#contact{background:#fff!important;color:#000!important}.eyebrow,.role,.metrics b,.metrics .hot b,.contact-box h3{color:#000}.metrics{background:none}.band:not(.hero){padding:18px 0}.yg,#biography aside,#research .side,.areas div{box-shadow:none;border-radius:0}.yl{position:static}.nav,.contact-box,.back-top{display:none!important}.metrics span,.aff,.src{color:#000}.hero{padding-top:0}}
 
+
+/* Bilingual academic biography */
+.biography-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px);align-items:start}
+.biography-grid .bio p{max-width:none}
+.bio-ar{font-family:Amiri,"Noto Naskh Arabic","Times New Roman",serif;font-size:22px;line-height:1.85;text-align:right;border-inline-start:1px solid var(--rule);padding-inline-start:clamp(16px,2vw,30px)}
+.bio-ar h2{font-family:inherit;letter-spacing:0;font-size:clamp(34px,4vw,46px)}
+.bio-ar .lead{font-family:inherit;font-size:25px;line-height:1.65}
+.bio-ar .lead::first-letter{float:none;font-size:inherit;line-height:inherit;font-weight:inherit;color:inherit;margin:0}
+.bio-details{grid-column:1/-1}
+.bio-details .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}
+@media(max-width:799px){.biography-grid{grid-template-columns:1fr}.bio-ar{border-inline-start:0;padding-inline-start:0;border-top:1px solid var(--rule);padding-top:24px}.bio-details .facts{grid-template-columns:1fr}}
+@media print{.biography-grid{display:block}.bio-ar{border:0;padding:0;margin-top:24px}.bio-details{margin-top:16px}.bio-ar p{font-size:13pt}}
+
+
+/* Compact public visit totals; detailed analytics remain private. */
+.visit-totals{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;margin:20px 0 0;color:var(--dmut);font-size:13px;line-height:1.5}
+.visit-totals span{display:inline-flex;align-items:baseline;gap:7px}
+.visit-totals b{color:var(--acc);font-size:19px;font-weight:600;font-variant-numeric:tabular-nums}
+.visit-totals span+span{border-inline-start:1px solid var(--drule);padding-inline-start:22px}
+@media print{.visit-totals{display:none!important}}
 </style>
 </head>
 <body>
@@ -340,7 +360,7 @@ h2::after{content:'';display:block;width:44px;height:2px;background:var(--gold);
   <a class="brand" href="#top"><span class="monogram" aria-hidden="true">AB</span> A. Boumali</a>
   <div class="nav-controls"><button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch color theme">Theme</button><button type="button" class="menu-toggle" id="menu-toggle" aria-controls="section-nav" aria-expanded="false">Menu</button></div>
   <ul id="section-nav">
-    <li><a class="l" href="#biography">Biography</a></li>
+    <li><a class="l" href="#biography">Biography · <span lang="ar" dir="rtl" style="margin-inline-start:5px">السيرة الذاتية</span></a></li>
     <li><a class="l" href="#research">Research</a></li>
     <li><a class="l" href="#distinctions">Distinctions</a></li>
     <li><a class="l" href="#doctorate">Doctorate</a></li>
@@ -364,15 +384,6 @@ h2::after{content:'';display:block;width:44px;height:2px;background:var(--gold);
     </div>
     <div class="hb">
       <p class="pitch">Theoretical physicist working on exactly solvable relativistic wave equations (the Dirac, Klein–Gordon, Duffin–Kemmer–Petiau and Feshbach–Villars oscillators) in curved, topological and deformed backgrounds, and on their statistical mechanics.</p>
-      <div class="traffic-counter" id="daily-traffic" aria-label="Public website visitor counter">
-        <strong>Website visitor counter</strong>
-        <a class="traffic-badge-link" href="https://hits.sh/abdelmalek-1971.github.io/" target="_blank" rel="noopener noreferrer" aria-label="View today's and total website visits">
-          <img id="traffic-badge" src="https://hits.sh/abdelmalek-1971.github.io.svg?view=today-total&amp;style=for-the-badge&amp;label=Today%20%2F%20Total&amp;color=17506b&amp;labelColor=0e3446" alt="Daily and total visit count — open statistics if the badge is unavailable" loading="eager" decoding="async" onerror="this.hidden=true;document.getElementById('traffic-unavailable').hidden=false">
-        </a>
-        <span id="traffic-unavailable" class="traffic-unavailable" hidden role="status">Live count temporarily unavailable.</span>
-        <a href="https://hits.sh/abdelmalek-1971.github.io/" target="_blank" rel="noopener noreferrer">View daily visitor statistics</a>
-        <small>Today / total page visits worldwide. Repeat visits may count again. <a href="https://hits.sh/privacy/" target="_blank" rel="noopener noreferrer">Privacy</a>.</small>
-      </div>
       <div class="ids">
         <a class="btn" href="https://orcid.org/0000-0003-2552-0427" rel="noopener">ORCID</a>
         <a class="btn" href="https://scholar.google.fr/citations?user=-VDsMUUAAAAJ" rel="noopener">Google Scholar</a>
@@ -382,6 +393,10 @@ h2::after{content:'';display:block;width:44px;height:2px;background:var(--gold);
         <a class="btn" href="https://zbmath.org/authors/?q=ai%3Aboumali.abdelmalek" rel="noopener">zbMATH Open</a>
         <a class="btn contact-shortcut" href="#email-box"><span aria-hidden="true">✉</span> Contact for collaboration</a>
         <button type="button" class="btn pdf" id="pdf" data-host hidden>Save as PDF</button>
+      </div>
+      <div class="visit-totals" aria-label="Website visit counts" aria-live="polite">
+        <span>Visitors today <b id="visits-today" title="Visit count for today">…</b></span>
+        <span>Total visitors <b id="visits-total" title="All-time visit count">…</b></span>
       </div>
     </div>
     <figure class="spec">
@@ -400,7 +415,7 @@ h2::after{content:'';display:block;width:44px;height:2px;background:var(--gold);
 </header>
 
 <section class="band" id="biography">
-  <div class="two">
+  <div class="biography-grid">
     <div class="bio">
       <h2>Biography</h2>
       <p class="lead">Abdelmalek Boumali is a theoretical physicist and Professor of Physics at Echahid Cheikh Larbi Tebessi University in Tébessa, Algeria, where he has directed the Laboratory of Applied and Theoretical Physics (LPAT) since 2017.</p>
@@ -408,7 +423,14 @@ h2::after{content:'';display:block;width:44px;height:2px;background:var(--gold);
       <p>His research centres on exactly solvable relativistic wave equations (the Dirac, Klein–Gordon, Duffin–Kemmer–Petiau and Feshbach–Villars oscillators) in curved, topological and deformed backgrounds, and on their statistical mechanics, with applications in plasma, atomic and condensed-matter physics. He has published 114 journal articles since 1998, has been listed five times among the world’s top 2% of scientists by Stanford University and Elsevier, and ranks among the world’s top 1,000 scholars in five research topics.</p>
       <p>He teaches quantum mechanics, special relativity, radiation–matter interaction and group theory, writes bilingual textbooks in English and Arabic, and reviews for 22 international journals. He is married and the father of two children, Salsabil and Taha Abdelkayoum.</p>
     </div>
-    <aside>
+    <div class="bio bio-ar" lang="ar" dir="rtl">
+      <h2>السيرة الذاتية</h2>
+      <p class="lead">عبد المالك بومعالي باحث في الفيزياء النظرية وأستاذ الفيزياء بجامعة الشهيد الشيخ العربي التبسي بتبسة، الجزائر، حيث يتولى إدارة مخبر الفيزياء التطبيقية والنظرية (LPAT) منذ عام 2017.</p>
+      <p>وُلد في 20 أغسطس 1971 بمدينة عنابة، الجزائر. نشر أول بحث علمي له عام 1998 حول مغنطة عقيق حديد الإيتربيوم في المجالات المغناطيسية الشديدة، قبل أن يتجه إلى ميكانيك الكم النسبي. أنجز أبحاثه الأولى حول معادلة دوفين–كيمر–بيتيو بجامعة باجي مختار بعنابة، حيث ناقش في يونيو 2006 أطروحة الدكتوراه حول حلول هذه المعادلة لأشكال مختلفة من التآثر، تحت إشراف الأستاذ اليزيد شتواني من جامعة قسنطينة. وبحلول عام 2007، انتقل إلى المركز الجامعي بتبسة، الذي أصبح اليوم جامعة الشهيد الشيخ العربي التبسي، ونال رتبة أستاذ التعليم العالي عام 2015.</p>
+      <p>تتمحور أبحاثه حول معادلات الموجة النسبية القابلة للحل الدقيق، ولا سيما مهتزات ديراك وكلاين–غوردون ودوفين–كيمر–بيتيو وفيشباخ–فيلار، في خلفيات هندسية منحنية وطوبولوجية ومشوّهة، وحول الميكانيك الإحصائي لهذه الأنظمة، مع تطبيقات في فيزياء البلازما والفيزياء الذرية وفيزياء المادة المكثفة. نشر 114 مقالًا في مجلات علمية منذ عام 1998، وأُدرج خمس مرات ضمن قائمة أفضل 2٪ من العلماء في العالم وفق تصنيف جامعة ستانفورد وإلسفير، كما صُنّف ضمن أفضل ألف باحث عالميًا في خمسة موضوعات بحثية.</p>
+      <p>يُدرّس ميكانيك الكم والنسبية الخاصة والتفاعل بين الإشعاع والمادة ونظرية الزمر، ويؤلف كتبًا تعليمية باللغتين الإنجليزية والعربية، ويعمل محكّمًا علميًا لدى 22 مجلة دولية. وهو متزوج وأب لطفلين، سلسبيل وطه عبد القيوم.</p>
+    </div>
+    <aside class="bio-details">
       <h3 class="coh" style="margin-top:0">Personal details</h3>
       <dl class="facts pers">
         <div><dt>Born</dt><dd>20 August 1971, Annaba, Algeria</dd></div>
@@ -849,6 +871,40 @@ run();
  const setMenu=open=>{nav.dataset.open=String(open);menu.setAttribute('aria-expanded',String(open));menu.textContent=open?'Close':'Menu';};
  menu.addEventListener('click',()=>setMenu(menu.getAttribute('aria-expanded')!=='true'));
  nav.addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false);});
+})();
+</script>
+<!-- GoatCounter: private aggregate traffic analytics -->
+<script data-goatcounter="https://abdelmalek.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+
+<script>
+(() => {
+  // Public counter endpoints require the visitor-counter option in GoatCounter settings.
+  // No private API token is needed or exposed.
+  const base = 'https://abdelmalek.goatcounter.com/counter/TOTAL.json';
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Africa/Algiers', year: 'numeric', month: '2-digit', day: '2-digit'
+  }).formatToParts(new Date());
+  const part = name => parts.find(p => p.type === name).value;
+  const today = `${part('year')}-${part('month')}-${part('day')}`;
+  async function showCount(id, url) {
+    const el = document.getElementById(id);
+    try {
+      const response = await fetch(url, {credentials: 'omit'});
+      if (!response.ok) throw new Error('Counter unavailable');
+      const data = await response.json();
+      const count = data.count;
+      if (typeof count !== 'number' && (typeof count !== 'string' || !/^[\d,.\s]+$/.test(count))) throw new Error('Invalid count');
+      el.textContent = String(count);
+    } catch (error) {
+      el.textContent = '…';
+      el.title = 'Visit count currently unavailable';
+    }
+  }
+  const daily = new URL(base);
+  daily.searchParams.set('start', today);
+  daily.searchParams.set('end', today);
+  showCount('visits-today', daily.href);
+  showCount('visits-total', base);
 })();
 </script>
 </body>
