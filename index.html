@@ -362,6 +362,17 @@ h2::after{content:'';display:block;width:44px;height:2px;background:var(--gold);
 .visitor-book .contact-note a{color:var(--dink)}
 @media print{.visitor-book,.guestbook-shortcut{display:none!important}}
 
+
+/* Source-specific, automatically refreshed research indicators */
+.live-metrics{margin:24px 0;padding:20px;border:1px solid var(--rule);border-radius:10px;background:var(--card)}
+.live-metrics h3{margin:0 0 12px;color:var(--ink);border:0}
+.live-metrics .live-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.live-metrics .live-grid div{border-bottom:1px solid var(--rule);padding:6px 0}
+.live-metrics .live-grid b{display:block;font-family:var(--serif);font-size:30px;color:var(--link);line-height:1.2;font-variant-numeric:tabular-nums}
+.live-metrics .live-grid span{font-size:13px;color:var(--muted,var(--mut))}
+.live-metrics .live-stamp{font-size:12px;color:var(--mut);margin:9px 0}
+.live-metrics ul{padding-left:20px;font-size:14px;overflow-wrap:anywhere}
+
 </style>
 </head>
 <body>
@@ -482,6 +493,21 @@ h2::after{content:'';display:block;width:44px;height:2px;background:var(--gold);
         </tbody>
       </table>
       <p class="sm" style="margin-top:8px">Google Scholar, ResearchGate and Scopus on 4 December 2026; Web of Science on 25 November 2026.</p>
+      <div class="live-metrics" id="live-metrics">
+        <h3>Live Research Metrics</h3>
+        <p class="sm"><a href="https://openalex.org/authors?search=Abdelmalek%20Boumali" id="live-openalex-link">OpenAlex</a> · automatic daily retrieval</p>
+        <div class="live-grid">
+          <div><b id="live-h">…</b><span>h-index</span></div>
+          <div><b id="live-citations">…</b><span>Citations</span></div>
+          <div><b id="live-works">…</b><span>Indexed works</span></div>
+          <div><b id="live-i10">…</b><span>i10-index</span></div>
+        </div>
+        <p class="live-stamp" id="live-openalex-date" role="status">Awaiting first successful automatic update.</p>
+        <p class="sm"><a href="https://orcid.org/0000-0003-2552-0427">ORCID</a> public works: <strong id="live-orcid">…</strong><br><span class="live-stamp" id="live-orcid-date"></span></p>
+        <p class="sm"><a href="https://zenodo.org/search?q=creators.orcid%3A0000-0003-2552-0427">Zenodo</a> records with this creator ORCID: <strong id="live-zenodo">…</strong><br><span class="live-stamp" id="live-zenodo-date"></span></p>
+        <ul id="live-zenodo-list" hidden></ul>
+        <p class="sm">Counts depend on each database's coverage and are not interchangeable with the manually verified figures above.</p>
+      </div>
       <h3 class="coh">Most cited articles</h3>
       <ol class="cited" id="cited"></ol>
     </aside>
@@ -938,5 +964,47 @@ run();
   showCount('visits-total', base);
 })();
 </script>
+<script>
+(() => {
+  const orcid = '0000-0003-2552-0427';
+  const base = 'https://raw.githubusercontent.com/abdelmalek-1971/abdelmalek-1971.github.io/';
+  const urls = [base+'HEAD/metrics.json', base+'main/metrics.json', base+'master/metrics.json', new URL('metrics.json', location.href).href];
+  const el = id => document.getElementById(id);
+  const put = (id, n) => { if(Number.isSafeInteger(n)&&n>=0) el(id).textContent=n.toLocaleString('en-US'); };
+  const stamp = (id, t) => { if(typeof t==='string' && Number.isFinite(Date.parse(t))) el(id).textContent='Last successful retrieval: '+new Date(t).toLocaleString('en-GB',{timeZone:'UTC'})+' UTC'; };
+  async function load() {
+    for (const url of urls) {
+      try {
+        const response = await fetch(url+'?v='+Math.floor(Date.now()/60000), {cache:'no-store',credentials:'omit'});
+        if (!response.ok) continue;
+        const data = await response.json();
+        if(data.orcid !== orcid || data.schema_version !== 1 || !Object.keys(data.sources||{}).length) continue;
+        const a = data.sources.openalex;
+        if(a) {
+          put('live-h',a.h_index); put('live-citations',a.cited_by_count); put('live-works',a.works_count); put('live-i10',a.i10_index);
+          stamp('live-openalex-date',a.retrieved_at);
+          if(/^https:\/\/openalex\.org\/A[0-9]+$/.test(a.author_id)) el('live-openalex-link').href=a.author_id;
+        }
+        const o=data.sources.orcid; if(o){put('live-orcid',o.works_count);stamp('live-orcid-date',o.retrieved_at);}
+        const z=data.sources.zenodo;
+        if(z){
+          put('live-zenodo',z.records_count);stamp('live-zenodo-date',z.retrieved_at);
+          const list=el('live-zenodo-list');
+          for(const r of (z.recent||[])) {
+            if(!Number.isSafeInteger(r.id)||typeof r.title!=='string') continue;
+            const li=document.createElement('li'), a=document.createElement('a');
+            a.href='https://zenodo.org/records/'+r.id;a.textContent=r.title;li.append(a);list.append(li);
+          }
+          list.hidden=!list.children.length;
+        }
+        return;
+      } catch(e) { /* try next source */ }
+    }
+    el('live-openalex-date').textContent='Automatic figures not available yet; manually verified metrics remain above.';
+  }
+  load();
+})();
+</script>
+
 </body>
 </html>
