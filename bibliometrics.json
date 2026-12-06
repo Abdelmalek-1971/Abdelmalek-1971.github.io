@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "orcid": "0000-0003-2552-0427",
+  "sources": {
+    "google_scholar": {
+      "citations": 2193,
+      "h_index": 29,
+      "recorded_on": "2026-12-04"
+    },
+    "researchgate": {
+      "citations": 1953,
+      "h_index": 27,
+      "recorded_on": "2026-12-04"
+    },
+    "web_of_science": {
+      "citations": 1462,
+      "h_index": 24,
+      "recorded_on": "2026-11-25"
+    },
+    "scopus": {
+      "citations": 1414,
+      "h_index": 23,
+      "recorded_on": "2026-12-04"
+    }
+  }
+}
