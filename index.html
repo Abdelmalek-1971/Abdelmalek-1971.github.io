@@ -378,6 +378,10 @@ h2::after{content:'';display:block;width:44px;height:2px;background:var(--gold);
 #cross-database-metrics tfoot th{padding-inline-start:8px;color:var(--ink)}
 #cross-database-metrics tfoot td.n{font-family:var(--serif);font-size:24px;line-height:1.1;color:var(--link);font-variant-numeric:tabular-nums}
 #cross-database-metrics tfoot td:last-child{padding-inline-end:8px}
+/* Dated database snapshots and composite citation indicators */
+.metric-date{display:block;font-weight:400;font-size:11px;line-height:1.4;color:var(--mut);margin-top:3px}
+.stanford-metrics{border-top:3px solid var(--gold)}
+.stanford-metrics .live-grid b{font-size:clamp(22px,2.4vw,30px)}
 </style>
 </head>
 <body>
@@ -437,7 +441,7 @@ h2::after{content:'';display:block;width:44px;height:2px;background:var(--gold);
     <div><b id="m-art">114</b><span>journal articles since 1998</span></div>
     <div class="hot"><b>5×</b><span>in the Stanford–Elsevier list of the world’s top 2% of scientists</span></div>
   </div>
-  <p class="src">Rounded arithmetic means across Google Scholar, ResearchGate, Web of Science and Scopus. <a href="#citations">Individual database figures and verification dates</a></p>
+  <p class="src">Rounded arithmetic means across Google Scholar, ResearchGate, Web of Science and Scopus. <a href="#citations">Individual database figures and recorded dates</a> · <a href="#stanford-cscore">Stanford–Elsevier c-score</a></p>
 </header>
 
 <section class="band" id="biography">
@@ -491,31 +495,44 @@ h2::after{content:'';display:block;width:44px;height:2px;background:var(--gold);
       <table class="db" id="cross-database-metrics">
         <thead><tr><th scope="col">Database</th><th scope="col" class="n">Citations</th><th scope="col" class="n">h-index</th></tr></thead>
         <tbody>
-          <tr><th scope="row"><a href="https://scholar.google.fr/citations?user=-VDsMUUAAAAJ" rel="noopener">Google Scholar</a></th><td class="n">2,193</td><td class="n">29</td></tr>
-          <tr><th scope="row"><a href="https://www.researchgate.net/profile/Abdelmalek-Boumali" rel="noopener">ResearchGate</a></th><td class="n">1,953</td><td class="n">27</td></tr>
-          <tr><th scope="row"><a href="https://www.webofscience.com/wos/author/rid/AFW-2924-2022" rel="noopener">Web of Science</a></th><td class="n">1,462</td><td class="n">24</td></tr>
-          <tr><th scope="row"><a href="https://www.scopus.com/authid/detail.uri?authorId=56921948900" rel="noopener">Scopus</a></th><td class="n">1,414</td><td class="n">23</td></tr>
+          <tr data-source="google_scholar"><th scope="row"><a href="https://scholar.google.fr/citations?user=-VDsMUUAAAAJ" rel="noopener">Google Scholar</a><small class="metric-date" data-date="2026-12-04">Recorded: 2026-12-04</small></th><td class="n" data-metric="citations">2,193</td><td class="n" data-metric="h_index">29</td></tr>
+          <tr data-source="researchgate"><th scope="row"><a href="https://www.researchgate.net/profile/Abdelmalek-Boumali" rel="noopener">ResearchGate</a><small class="metric-date" data-date="2026-12-04">Recorded: 2026-12-04</small></th><td class="n" data-metric="citations">1,953</td><td class="n" data-metric="h_index">27</td></tr>
+          <tr data-source="web_of_science"><th scope="row"><a href="https://www.webofscience.com/wos/author/rid/AFW-2924-2022" rel="noopener">Web of Science</a><small class="metric-date" data-date="2026-11-25">Recorded: 2026-11-25</small></th><td class="n" data-metric="citations">1,462</td><td class="n" data-metric="h_index">24</td></tr>
+          <tr data-source="scopus"><th scope="row"><a href="https://www.scopus.com/authid/detail.uri?authorId=56921948900" rel="noopener">Scopus</a><small class="metric-date" data-date="2026-12-04">Recorded: 2026-12-04</small></th><td class="n" data-metric="citations">1,414</td><td class="n" data-metric="h_index">23</td></tr>
         </tbody>
         <tfoot>
           <tr><th scope="row">Mean (rounded)</th><td class="n" id="mean-citations">1,756</td><td class="n" id="mean-h">26</td></tr>
         </tfoot>
       </table>
-      <p class="sm" style="margin-top:8px">Google Scholar, ResearchGate and Scopus on 4 December 2026; Web of Science on 25 November 2026.</p>
+      <p class="sm" style="margin-top:8px">Source-specific snapshot dates are shown above. These four profiles require manual verification; the page can load newer dated snapshots from <code>bibliometrics.json</code> when available.</p>
       <p class="sm">The means are arithmetic averages of the four database values, rounded to the nearest integer. They are descriptive cross-database indicators, not official bibliometric indices. OpenAlex is reported separately.</p>
       <div class="live-metrics" id="live-metrics">
         <h3>Live Research Metrics</h3>
         <p class="sm"><a href="https://openalex.org/authors?search=Abdelmalek%20Boumali" id="live-openalex-link">OpenAlex</a> · automatic daily retrieval</p>
         <div class="live-grid">
-          <div><b id="live-h">…</b><span>h-index</span></div>
-          <div><b id="live-citations">…</b><span>Citations</span></div>
-          <div><b id="live-works">…</b><span>Indexed works</span></div>
-          <div><b id="live-i10">…</b><span>i10-index</span></div>
+          <div><b id="live-h">26</b><span>h-index</span></div>
+          <div><b id="live-citations">1,757</b><span>Citations</span></div>
+          <div><b id="live-works">140</b><span>Indexed works</span></div>
+          <div><b id="live-i10">41</b><span>i10-index</span></div>
         </div>
-        <p class="live-stamp" id="live-openalex-date" role="status">Awaiting first successful automatic update.</p>
-        <p class="sm"><a href="https://orcid.org/0000-0003-2552-0427">ORCID</a> public works: <strong id="live-orcid">…</strong><br><span class="live-stamp" id="live-orcid-date"></span></p>
+        <p class="live-stamp" id="live-openalex-date" role="status">Last recorded retrieval: 6 December 2026, 15:49 UTC (cached snapshot).</p>
+        <p class="sm"><a href="https://orcid.org/0000-0003-2552-0427">ORCID</a> public works: <strong id="live-orcid">80</strong><br><span class="live-stamp" id="live-orcid-date">Last recorded retrieval: 6 December 2026, 15:49 UTC (cached snapshot).</span></p>
         <p class="sm"><a href="https://zenodo.org/search?q=creators.orcid%3A0000-0003-2552-0427">Zenodo</a> records with this creator ORCID: <strong id="live-zenodo">…</strong><br><span class="live-stamp" id="live-zenodo-date"></span></p>
         <ul id="live-zenodo-list" hidden></ul>
-        <p class="sm">Counts depend on each database's coverage and are not interchangeable with the manually verified figures above.</p>
+        <p class="sm">Counts depend on each database's coverage and are not interchangeable with the dated snapshots above.</p>
+      </div>
+      <div class="live-metrics stanford-metrics" id="stanford-cscore">
+        <h3>Stanford–Elsevier composite citation indicator</h3>
+        <p class="sm">2026 edition (version 9) · single-year impact in 2025 · Scopus snapshot of 1 August 2026</p>
+        <div class="live-grid">
+          <div><b>2.44</b><span>c-score · excluding self-citations (rounded)</span></div>
+          <div><b>242,345</b><span>Global rank · excluding self-citations</span></div>
+          <div><b>177,922</b><span>Global rank · including self-citations</span></div>
+          <div><b>2,698</b><span>Subfield rank · Nuclear &amp; Particle Physics (out of 164,120)</span></div>
+        </div>
+        <p class="sm">The c-score incorporates citations, h-index, co-authorship-adjusted hm-index and citations by authorship position. It is an annual archival indicator, not a live citation count, and is not included in the cross-database means.</p>
+        <p class="live-stamp">Source checked 6 December 2026: <a href="https://manuelgarcia.info/worlds-top-scientists/browse?country=dza&amp;type=single&amp;year=2026" rel="noopener">public ranking visualization</a> and <a href="https://www.topscinet.com/scientist_profile/Boumali%2C%20Abdelmalek/2004/?stype=single_year" rel="noopener">secondary ranking profile</a>. Individual values have not been independently checked against the original data file. Career-long c-score and c-score including self-citations are not reported here pending primary-source verification.</p>
+        <p class="sm">Primary dataset: J. P. A. Ioannidis (2026), <a href="https://doi.org/10.17632/btchxktzyw.9" rel="noopener">Updated science-wide author databases of standardized citation indicators, v9</a>.</p>
       </div>
       <h3 class="coh">Most cited articles</h3>
       <ol class="cited" id="cited"></ol>
@@ -531,7 +548,7 @@ h2::after{content:'';display:block;width:44px;height:2px;background:var(--gold);
       <ul class="eds" aria-label="Editions of the list">
         <li>2021–2022</li><li>2022–2023</li><li>2024–2025</li><li>2025–2026</li><li>2026–2027</li>
       </ul>
-      <p class="sm">Source: Elsevier, <a href="https://elsevier.digitalcommonsdata.com/datasets/btchxktzyw" rel="noopener">Updated science-wide author databases of standardized citation indicators</a>.</p>
+      <p class="sm">Source: Elsevier, <a href="https://doi.org/10.17632/btchxktzyw.9" rel="noopener">Updated science-wide author databases of standardized citation indicators</a>.</p>
       <p class="lead" style="margin-top:22px">Ranked among the world’s top 1,000 scholars in five research topics, Top1000 Scholar 2026.</p>
       <p class="sm">Seven rankings by Scholarly Index, over his whole career or the 2021–2025 period. <a href="https://scholarlyindex.com/scholars/SI-4027b80a0243631226e35ffc2b2f685a" rel="noopener">Scholarly Index profile</a></p>
     </div>
@@ -1009,7 +1026,7 @@ run();
         return;
       } catch(e) { /* try next source */ }
     }
-    el('live-openalex-date').textContent='Automatic figures not available yet; manually verified metrics remain above.';
+    el('live-openalex-date').textContent='Live retrieval unavailable; displaying the cached OpenAlex snapshot from 6 December 2026, 15:49 UTC.';
   }
   load();
 })();
@@ -1035,6 +1052,32 @@ run();
   }
   updateMeans();
   new MutationObserver(updateMeans).observe(body, {childList:true, characterData:true, subtree:true});
+})();
+</script>
+<script>
+(() => {
+  // Optional manually maintained snapshots; never overwrite with older or incomplete rows.
+  const rows = Array.from(document.querySelectorAll('#cross-database-metrics tbody tr[data-source]'));
+  const validDate = d => typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d) && Number.isFinite(Date.parse(d)) && new Date(d).toISOString().slice(0,10) === d && d <= new Date().toISOString().slice(0,10);
+  async function refreshSnapshots() {
+    if (!/^https?:$/.test(location.protocol)) return;
+    try {
+      const response = await fetch(new URL('bibliometrics.json', location.href), {cache:'no-store',credentials:'omit'});
+      if (!response.ok) return;
+      const data = await response.json();
+      if (data.schema_version !== 1 || data.orcid !== '0000-0003-2552-0427') return;
+      for (const row of rows) {
+        const item = data.sources?.[row.dataset.source];
+        const date = row.querySelector('.metric-date');
+        if (!item || !validDate(item.recorded_on) || item.recorded_on < date.dataset.date || ![item.citations,item.h_index].every(n => Number.isSafeInteger(n) && n >= 0)) continue;
+        row.querySelector('[data-metric="citations"]').textContent = item.citations.toLocaleString('en-US');
+        row.querySelector('[data-metric="h_index"]').textContent = item.h_index.toLocaleString('en-US');
+        date.dataset.date = item.recorded_on;
+        date.textContent = 'Recorded: ' + item.recorded_on;
+      }
+    } catch(e) { /* Keep dated HTML fallback values. */ }
+  }
+  refreshSnapshots();
 })();
 </script>
 </body>
