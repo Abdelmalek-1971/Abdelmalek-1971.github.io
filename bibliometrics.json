@@ -5,22 +5,26 @@
     "google_scholar": {
       "citations": 2193,
       "h_index": 29,
-      "recorded_on": "2026-12-04"
+      "recorded_on": "2026-12-04",
+      "method": "manual"
     },
     "researchgate": {
       "citations": 1953,
       "h_index": 27,
-      "recorded_on": "2026-12-04"
+      "recorded_on": "2026-12-04",
+      "method": "manual"
     },
     "web_of_science": {
       "citations": 1462,
       "h_index": 24,
-      "recorded_on": "2026-11-25"
+      "recorded_on": "2026-11-25",
+      "method": "manual"
     },
     "scopus": {
       "citations": 1414,
       "h_index": 23,
-      "recorded_on": "2026-12-04"
+      "recorded_on": "2026-12-04",
+      "method": "manual"
     }
   }
 }

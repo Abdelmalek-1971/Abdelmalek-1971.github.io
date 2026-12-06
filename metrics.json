@@ -3,22 +3,15 @@
   "orcid": "0000-0003-2552-0427",
   "sources": {
     "openalex": {
-      "author_id": "https://openalex.org/A5003338270",
-      "display_name": "Abdelmalek Boumali",
       "h_index": 26,
-      "i10_index": 41,
       "cited_by_count": 1757,
       "works_count": 140,
-      "retrieved_at": "2026-12-06T15:49:34+00:00"
+      "i10_index": 41,
+      "retrieved_at": "2026-12-06T15:49:00Z"
     },
     "orcid": {
       "works_count": 80,
-      "retrieved_at": "2026-12-06T15:49:34+00:00"
-    },
-    "zenodo": {
-      "records_count": 0,
-      "recent": [],
-      "retrieved_at": "2026-12-06T15:49:36+00:00"
+      "retrieved_at": "2026-12-06T15:49:00Z"
     }
   }
 }
