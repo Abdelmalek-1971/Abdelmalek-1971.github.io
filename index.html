@@ -382,6 +382,35 @@ h2::after{content:'';display:block;width:44px;height:2px;background:var(--gold);
 .metric-mode{display:block;font-size:11px;color:var(--mut);line-height:1.4}.metric-date{display:block;font-weight:400;font-size:11px;line-height:1.4;color:var(--mut);margin-top:3px}
 .stanford-metrics{border-top:3px solid var(--gold)}
 .stanford-metrics .live-grid b{font-size:clamp(22px,2.4vw,30px)}
+
+/* Doctoral supervision — completed defences, with official jury composition. */
+.phd-stats{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0 26px}
+.phd-stat{flex:1 1 180px;max-width:300px;background:var(--card);border:1px solid var(--rule);border-top:2px solid var(--gold);padding:14px 18px;border-radius:9px}
+.phd-stat b{display:block;font:600 34px/1.1 var(--serif);color:var(--link)}
+.phd-stat span{font-size:14px;color:var(--mut)}
+.phd-list{display:grid;gap:15px}
+.phd-card{background:var(--card);border:1px solid var(--rule);border-radius:10px;box-shadow:var(--shadow);overflow:hidden}
+.phd-card summary{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px 18px;align-items:center;cursor:pointer;padding:18px 22px;list-style:none}
+.phd-card summary::-webkit-details-marker{display:none}
+.phd-card summary::after{content:'+';font-size:25px;line-height:1;color:var(--gold);grid-column:3;grid-row:1/3}
+.phd-card[open] summary::after{content:'−'}
+.phd-name{font:600 28px/1.15 var(--serif);color:var(--ink);grid-column:1;grid-row:1}
+.phd-specialty{font-size:14px;color:var(--mut);grid-column:1;grid-row:2}
+.phd-date{color:var(--link);font-size:14px;font-weight:600;grid-column:2;grid-row:1/3;text-align:right}
+.phd-content{padding:18px 22px 22px;border-top:1px solid var(--rule)}
+.phd-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 24px;margin:0 0 18px}
+.phd-meta div{border-bottom:1px solid var(--rule);padding:4px 0 8px}
+.phd-meta dt{font-size:12px;color:var(--mut);font-weight:600}
+.phd-meta dd{font-size:15px;margin:0}
+.phd-jury{width:100%;border-collapse:collapse;font-size:14px;line-height:1.5}
+.phd-jury th,.phd-jury td{text-align:left;vertical-align:top;padding:9px 12px 9px 0;border-bottom:1px solid var(--rule)}
+.phd-jury thead th{font-size:12px;color:var(--mut);font-weight:600}
+.phd-jury tbody th{font-weight:600;width:32%}
+.phd-jury td:nth-child(2){width:22%;color:var(--link)}
+.phd-jury .phd-ar{font-family:Amiri,"Noto Naskh Arabic",serif;font-size:17px;font-weight:400;display:block;text-align:left;color:var(--mut);line-height:1.5}
+.phd-rank{display:block;font-size:12px;font-weight:400;color:var(--mut)}
+@media(max-width:599px){.phd-card summary{padding:15px;grid-template-columns:minmax(0,1fr) auto;gap:5px 12px}.phd-card summary::after{grid-column:2;grid-row:1/4}.phd-date{grid-column:1;grid-row:3;text-align:left}.phd-content{padding:15px}.phd-meta{grid-template-columns:1fr}.phd-jury thead{display:none}.phd-jury tr{display:grid;grid-template-columns:1fr;padding:10px 0;border-bottom:1px solid var(--rule)}.phd-jury th,.phd-jury td,.phd-jury tbody th,.phd-jury td:nth-child(2){width:auto;border:0;padding:2px 0}.phd-jury td:nth-child(2){font-weight:500}}
+@media print{.phd-card{box-shadow:none;break-inside:avoid}.phd-card summary::after{display:none}.phd-card:not([open])>.phd-content{display:block}.phd-stat{background:#fff}}
 </style>
 </head>
 <body>
@@ -393,6 +422,7 @@ h2::after{content:'';display:block;width:44px;height:2px;background:var(--gold);
     <li><a class="l" href="#research">Research</a></li>
     <li><a class="l" href="#distinctions">Distinctions</a></li>
     <li><a class="l" href="#doctorate">Doctorate</a></li>
+    <li><a class="l" href="#supervision">PhD supervision</a></li>
     <li><a class="l" href="#publications">Publications</a></li>
     <li data-for="communications"><a class="l" href="#communications">Communications</a></li>
     <li><a class="l" href="#teaching">Teaching</a></li>
@@ -600,6 +630,131 @@ h2::after{content:'';display:block;width:44px;height:2px;background:var(--gold);
       <p class="sm" style="margin-top:10px">The dates for 2002–2007 come from the affiliations on his papers.</p>
     </div>
   </div>
+</section>
+
+<section class="band tint" id="supervision" aria-labelledby="supervision-title">
+  <div class="head"><h2 id="supervision-title">PhD supervision</h2><p>Completed doctoral defences · <span lang="ar" dir="rtl">الإشراف على أطروحات الدكتوراه</span></p></div>
+  <p>Doctoral students supervised by Prof. Abdelmalek Boumali at Echahid Cheikh Larbi Tebessi University, Tébessa, Algeria, Faculty of Exact Sciences and Natural and Life Sciences. The records below document five successful LMD doctoral defences in the field of Physics (domain: Sciences of Matter).</p>
+  <div class="phd-stats" aria-label="Summary of the documented doctoral defences">
+    <div class="phd-stat"><b>5</b><span>Documented completed PhDs</span></div>
+    <div class="phd-stat"><b>4</b><span>Theoretical physics</span></div>
+    <div class="phd-stat"><b>1</b><span>Condensed matter physics</span></div>
+  </div>
+  <p class="sm">Defences listed in reverse chronological order. Expand or collapse each record to view the jury composition and defence details.</p>
+  <div class="phd-list">
+    <details class="phd-card" open>
+      <summary><span class="phd-name">Soumia Siouane</span><span class="phd-specialty">PhD (LMD) · Theoretical Physics</span><time class="phd-date" datetime="2024-10-17">17 October 2024</time></summary>
+      <div class="phd-content">
+        <dl class="phd-meta">
+          <div><dt>Defence date and time (local)</dt><dd><time datetime="2024-10-17T16:00">17 October 2024, 16:00</time></dd></div>
+          <div><dt>Defence authorization</dt><dd>Decision no. 266 of 3 October 2024</dd></div>
+          <div><dt>Thesis supervisor</dt><dd>Prof. Abdelmalek Boumali</dd></div>
+          <div><dt>Jury decision</dt><dd>Doctorate awarded — Very honourable</dd></div>
+        </dl>
+        <h3>Defence jury · 5 members</h3>
+        <table class="phd-jury" aria-label="Defence jury for Soumia Siouane">
+          <thead><tr><th scope="col">Member / academic rank</th><th scope="col">Jury role</th><th scope="col">Institution at the time of defence</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Fayçal Chammam<span class="phd-ar" lang="ar" dir="rtl">فيصل شمام</span><span class="phd-rank">Professor</span></th><td>Chair</td><td>Echahid Cheikh Larbi Tebessi University, Tébessa</td></tr>
+            <tr><th scope="row">Abdelmalek Boumali<span class="phd-ar" lang="ar" dir="rtl">عبد المالك بومعالي</span><span class="phd-rank">Professor</span></th><td>Supervisor / rapporteur</td><td>Echahid Cheikh Larbi Tebessi University, Tébessa</td></tr>
+            <tr><th scope="row">Mesbah Dhaifallah<span class="phd-ar" lang="ar" dir="rtl">مصباح ضيف الله</span><span class="phd-rank">Professor</span></th><td>Examiner</td><td>Echahid Hamma Lakhdar University, El Oued</td></tr>
+            <tr><th scope="row">Mokhtar Falek<span class="phd-ar" lang="ar" dir="rtl">مختار فالق</span><span class="phd-rank">Professor</span></th><td>Examiner</td><td>Abbes Laghrour University, Khenchela</td></tr>
+            <tr><th scope="row">Yacine Chaouch<span class="phd-ar" lang="ar" dir="rtl">ياسين شاوش</span><span class="phd-rank">Associate Professor (MCA)</span></th><td>Examiner</td><td>Echahid Cheikh Larbi Tebessi University, Tébessa</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+    <details class="phd-card" open>
+      <summary><span class="phd-name">Abdelmalek Bouzenada</span><span class="phd-specialty">PhD (LMD) · Theoretical Physics</span><time class="phd-date" datetime="2024-02-29">29 February 2024</time></summary>
+      <div class="phd-content">
+        <dl class="phd-meta">
+          <div><dt>Defence date and time (local)</dt><dd><time datetime="2024-02-29T09:00">29 February 2024, 09:00</time></dd></div>
+          <div><dt>Defence authorization</dt><dd>Decision no. 057 of 13 February 2024</dd></div>
+          <div><dt>Thesis supervisor</dt><dd>Prof. Abdelmalek Boumali</dd></div>
+          <div><dt>Jury decision</dt><dd>Doctorate awarded — Very honourable</dd></div>
+        </dl>
+        <h3>Defence jury · 5 members</h3>
+        <table class="phd-jury" aria-label="Defence jury for Abdelmalek Bouzenada">
+          <thead><tr><th scope="col">Member / academic rank</th><th scope="col">Jury role</th><th scope="col">Institution at the time of defence</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Mohamed Lotfi Benkhedir<span class="phd-ar" lang="ar" dir="rtl">محمد لطفي بن خذير</span><span class="phd-rank">Professor</span></th><td>Chair</td><td>Echahid Cheikh Larbi Tebessi University, Tébessa</td></tr>
+            <tr><th scope="row">Abdelmalek Boumali<span class="phd-ar" lang="ar" dir="rtl">عبد المالك بومعالي</span><span class="phd-rank">Professor</span></th><td>Supervisor</td><td>Echahid Cheikh Larbi Tebessi University, Tébessa</td></tr>
+            <tr><th scope="row">Abdelhafid Bounamis<span class="phd-ar" lang="ar" dir="rtl">عبد الحفيظ بوناميس</span><span class="phd-rank">Professor</span></th><td>Examiner</td><td>Mohammed Seddik Ben Yahia University, Jijel</td></tr>
+            <tr><th scope="row">Nacereddine Zaghou<span class="phd-ar" lang="ar" dir="rtl">نصر الدين زغو</span><span class="phd-rank">Associate Professor (MCA)</span></th><td>Examiner</td><td>Assia Djebar École Normale Supérieure, Constantine</td></tr>
+            <tr><th scope="row">Hussein Aounallah<span class="phd-ar" lang="ar" dir="rtl">حسين عون الله</span><span class="phd-rank">Associate Professor (MCA)</span></th><td>Examiner</td><td>Echahid Cheikh Larbi Tebessi University, Tébessa</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+    <details class="phd-card" open>
+      <summary><span class="phd-name">Tarek Imed Rouabhia</span><span class="phd-specialty">PhD (LMD) · Theoretical Physics</span><time class="phd-date" datetime="2023-11-05">5 November 2023</time></summary>
+      <div class="phd-content">
+        <dl class="phd-meta">
+          <div><dt>Defence date and time (local)</dt><dd><time datetime="2023-11-05T10:00">5 November 2023, 10:00</time></dd></div>
+          <div><dt>Defence authorization</dt><dd>Decision no. 264 of 20 September 2023</dd></div>
+          <div><dt>Thesis supervisor</dt><dd>Prof. Abdelmalek Boumali</dd></div>
+          <div><dt>Jury decision</dt><dd>Doctorate awarded — Very honourable, with congratulations of the jury</dd></div>
+        </dl>
+        <h3>Defence jury · 5 members</h3>
+        <table class="phd-jury" aria-label="Defence jury for Tarek Imed Rouabhia">
+          <thead><tr><th scope="col">Member / academic rank</th><th scope="col">Jury role</th><th scope="col">Institution at the time of defence</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Fayçal Chammam<span class="phd-ar" lang="ar" dir="rtl">فيصل شمام</span><span class="phd-rank">Professor</span></th><td>Chair</td><td>Echahid Cheikh Larbi Tebessi University, Tébessa</td></tr>
+            <tr><th scope="row">Abdelmalek Boumali<span class="phd-ar" lang="ar" dir="rtl">عبد المالك بومعالي</span><span class="phd-rank">Professor</span></th><td>Supervisor</td><td>Echahid Cheikh Larbi Tebessi University, Tébessa</td></tr>
+            <tr><th scope="row">Abdelhafid Bounamis<span class="phd-ar" lang="ar" dir="rtl">عبد الحفيظ بوناميس</span><span class="phd-rank">Professor</span></th><td>Examiner</td><td>Mohammed Seddik Ben Yahia University, Jijel</td></tr>
+            <tr><th scope="row">Mustapha Maamache<span class="phd-ar" lang="ar" dir="rtl">مصطفى معماش</span><span class="phd-rank">Professor</span></th><td>Examiner</td><td>Ferhat Abbas University Sétif 1</td></tr>
+            <tr><th scope="row">Hussein Aounallah<span class="phd-ar" lang="ar" dir="rtl">حسين عون الله</span><span class="phd-rank">Associate Professor (MCA)</span></th><td>Examiner</td><td>Echahid Cheikh Larbi Tebessi University, Tébessa</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+    <details class="phd-card" open>
+      <summary><span class="phd-name">Nabil Korichi</span><span class="phd-specialty">PhD (LMD) · Theoretical Physics</span><time class="phd-date" datetime="2023-06-26">26 June 2023</time></summary>
+      <div class="phd-content">
+        <dl class="phd-meta">
+          <div><dt>Defence date and time (local)</dt><dd><time datetime="2023-06-26T09:00">26 June 2023, 09:00</time></dd></div>
+          <div><dt>Defence authorization</dt><dd>Decision no. 188 of 11 June 2023</dd></div>
+          <div><dt>Thesis supervisor</dt><dd>Prof. Abdelmalek Boumali</dd></div>
+          <div><dt>Jury decision</dt><dd>Doctorate awarded — Very honourable</dd></div>
+        </dl>
+        <h3>Defence jury · 5 members</h3>
+        <table class="phd-jury" aria-label="Defence jury for Nabil Korichi">
+          <thead><tr><th scope="col">Member / academic rank</th><th scope="col">Jury role</th><th scope="col">Institution at the time of defence</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Mohamed Lotfi Benkhedir<span class="phd-ar" lang="ar" dir="rtl">محمد لطفي بن خذير</span><span class="phd-rank">Professor</span></th><td>Chair</td><td>Echahid Cheikh Larbi Tebessi University, Tébessa</td></tr>
+            <tr><th scope="row">Abdelmalek Boumali<span class="phd-ar" lang="ar" dir="rtl">عبد المالك بومعالي</span><span class="phd-rank">Professor</span></th><td>Supervisor / rapporteur</td><td>Echahid Cheikh Larbi Tebessi University, Tébessa</td></tr>
+            <tr><th scope="row">Mustapha Maamache<span class="phd-ar" lang="ar" dir="rtl">مصطفى معماش</span><span class="phd-rank">Professor</span></th><td>Examiner</td><td>Ferhat Abbas University Sétif 1</td></tr>
+            <tr><th scope="row">Nacereddine Zaghou<span class="phd-ar" lang="ar" dir="rtl">نصر الدين زغو</span><span class="phd-rank">Associate Professor (MCA)</span></th><td>Examiner</td><td>Assia Djebar École Normale Supérieure, Constantine</td></tr>
+            <tr><th scope="row">Fayçal Chammam<span class="phd-ar" lang="ar" dir="rtl">فيصل شمام</span><span class="phd-rank">Professor</span></th><td>Examiner</td><td>Echahid Cheikh Larbi Tebessi University, Tébessa</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+    <details class="phd-card" open>
+      <summary><span class="phd-name">Zina Selama</span><span class="phd-specialty">PhD (LMD) · Condensed Matter Physics</span><time class="phd-date" datetime="2023-05-04">4 May 2023</time></summary>
+      <div class="phd-content">
+        <dl class="phd-meta">
+          <div><dt>Defence date and time (local)</dt><dd><time datetime="2023-05-04T09:30">4 May 2023, 09:30</time></dd></div>
+          <div><dt>Defence authorization</dt><dd>Decision no. 83 of 21 March 2023</dd></div>
+          <div><dt>Thesis supervisor</dt><dd>Prof. Abdelmalek Boumali</dd></div>
+          <div><dt>Jury decision</dt><dd>Doctorate awarded — Very honourable</dd></div>
+        </dl>
+        <h3>Defence jury · 6 members</h3>
+        <table class="phd-jury" aria-label="Defence jury for Zina Selama">
+          <thead><tr><th scope="col">Member / academic rank</th><th scope="col">Jury role</th><th scope="col">Institution at the time of defence</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Fayçal Chammam<span class="phd-ar" lang="ar" dir="rtl">فيصل شمام</span><span class="phd-rank">Rank not specified in this record</span></th><td>Chair</td><td>Echahid Cheikh Larbi Tebessi University, Tébessa</td></tr>
+            <tr><th scope="row">Abdelmalek Boumali<span class="phd-ar" lang="ar" dir="rtl">عبد المالك بومعالي</span><span class="phd-rank">Professor</span></th><td>Supervisor</td><td>Echahid Cheikh Larbi Tebessi University, Tébessa</td></tr>
+            <tr><th scope="row">Slimane Zaim<span class="phd-ar" lang="ar" dir="rtl">سليمان زعيم</span><span class="phd-rank">Professor</span></th><td>Examiner</td><td>Hadj Lakhdar University, Batna 1</td></tr>
+            <tr><th scope="row">Yacine Chaouch<span class="phd-ar" lang="ar" dir="rtl">ياسين شاوش</span><span class="phd-rank">Associate Professor (MCA)</span></th><td>Examiner</td><td>Echahid Cheikh Larbi Tebessi University, Tébessa</td></tr>
+            <tr><th scope="row">Hussein Aounallah<span class="phd-ar" lang="ar" dir="rtl">حسين عون الله</span><span class="phd-rank">Associate Professor (MCA)</span></th><td>Examiner</td><td>Echahid Cheikh Larbi Tebessi University, Tébessa</td></tr>
+            <tr><th scope="row">Mokhtar Falek<span class="phd-ar" lang="ar" dir="rtl">مختار فالق</span><span class="phd-rank">Professor</span></th><td>Examiner</td><td>Mohamed Khider University, Biskra</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+  </div>
+  <p class="sm" style="margin-top:18px">Source: official doctoral jury deliberation records (procès-verbaux de délibération), 2023–2024. Jury roles, ranks and institutional affiliations refer to the dates of the defences. Latin spellings of jury names are transliterations where the official record gives only Arabic; the Arabic names are provided for reference. Individual thesis titles are not specified in these records.</p>
 </section>
 
 <section class="band" id="publications">
