@@ -1,12 +1,58 @@
 name: Update research metrics
 
+# Refreshes the h-index and citation figures on the website every day at
+# 00:00 Algeria time. The 02:47 run is a safety net: it does nothing if the
+# midnight run already happened (GitHub sometimes delays or skips runs that
+# start exactly on the hour).
+#
+# To type figures by hand (ResearchGate, or a database whose API you have no
+# key for): Actions tab > Update research metrics > Run workflow, choose the
+# source, type the citations and the h-index, then press Run workflow.
+#
+# Optional repository secrets (Settings > Secrets and variables > Actions):
+#   OPENALEX_API_KEY     free key from openalex.org/settings/api
+#   SERPAPI_API_KEY      free SerpApi plan, used for Google Scholar
+#   SCOPUS_API_KEY       Elsevier key with Scopus entitlement (SCOPUS_INSTTOKEN if issued)
+#   WOS_STARTER_API_KEY  Web of Science Starter API, institutional plan (times cited)
+
 on:
-  workflow_dispatch:
   schedule:
-    - cron: '23 6 * * *'
+    - cron: '0 0 * * *'
+      timezone: 'Africa/Algiers'
+    - cron: '47 2 * * *'
+      timezone: 'Africa/Algiers'
+  workflow_dispatch:
+    inputs:
+      source:
+        description: 'Enter figures by hand for (leave "none" for a normal update)'
+        type: choice
+        default: none
+        options:
+          - none
+          - ResearchGate
+          - Google Scholar
+          - Web of Science
+          - Scopus
+      citations:
+        description: 'Citations shown on that profile'
+        type: string
+        required: false
+      h_index:
+        description: 'h-index shown on that profile'
+        type: string
+        required: false
+      recorded_on:
+        description: 'Date you read them, YYYY-MM-DD (blank = today)'
+        type: string
+        required: false
+      accept_large_changes:
+        description: 'Accept a large decrease reported by a database this time'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
+  pages: write
 
 concurrency:
   group: research-metrics
@@ -15,22 +61,57 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref_name }}
 
-      - name: Retrieve public metrics
+      - name: Retrieve the figures and update the site files
         env:
           OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
+          SERPAPI_API_KEY: ${{ secrets.SERPAPI_API_KEY }}
+          SCOPUS_API_KEY: ${{ secrets.SCOPUS_API_KEY }}
+          SCOPUS_INSTTOKEN: ${{ secrets.SCOPUS_INSTTOKEN }}
+          WOS_STARTER_API_KEY: ${{ secrets.WOS_STARTER_API_KEY }}
+          ORCID_ACCESS_TOKEN: ${{ secrets.ORCID_ACCESS_TOKEN }}
+          MANUAL_SOURCE: ${{ inputs.source }}
+          MANUAL_CITATIONS: ${{ inputs.citations }}
+          MANUAL_H_INDEX: ${{ inputs.h_index }}
+          MANUAL_DATE: ${{ inputs.recorded_on }}
+          ACCEPT_LARGE_CHANGES: ${{ inputs.accept_large_changes }}
+          SKIP_IF_DONE_TODAY: ${{ github.event.schedule == '47 2 * * *' }}
         run: python3 update_metrics.py
 
-      - name: Commit refreshed metrics
+      - name: Commit the updated figures
+        id: commit
+        env:
+          BRANCH: ${{ github.ref_name }}
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add metrics.json
-          if git diff --cached --quiet; then exit 0; fi
-          git commit -m 'Refresh public research metrics'
-          git pull --rebase origin "${GITHUB_REF_NAME}"
-          git push origin "HEAD:${GITHUB_REF_NAME}"
+          git add metrics.json bibliometrics.json index.html
+          if git diff --cached --quiet; then
+            echo "Nothing changed."
+            exit 0
+          fi
+          git commit -m "Daily research metrics update ($(TZ=Africa/Algiers date +%F))"
+          for attempt in 1 2 3; do
+            if git pull --rebase origin "$BRANCH" && git push origin "HEAD:$BRANCH"; then
+              echo "pushed=true" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            git rebase --abort 2>/dev/null || true
+            sleep $((attempt * 15))
+          done
+          echo "::error::The new figures could not be saved; the next daily run will try again."
+          exit 1
+
+      # Commits made by this workflow do not trigger GitHub Pages by themselves.
+      - name: Republish the website
+        if: steps.commit.outputs.pushed == 'true'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/${GITHUB_REPOSITORY}/pages/builds" --silent && echo "GitHub Pages rebuild requested."
