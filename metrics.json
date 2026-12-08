@@ -3,15 +3,27 @@
   "orcid": "0000-0003-2552-0427",
   "sources": {
     "openalex": {
+      "author_id": "https://openalex.org/A5003338270",
       "h_index": 26,
+      "i10_index": 41,
       "cited_by_count": 1757,
       "works_count": 140,
-      "i10_index": 41,
-      "retrieved_at": "2026-12-06T15:49:00Z"
+      "retrieved_at": "2026-12-08T13:58:45Z"
     },
     "orcid": {
       "works_count": 80,
-      "retrieved_at": "2026-12-06T15:49:00Z"
+      "retrieved_at": "2026-12-08T13:58:45Z"
+    },
+    "zenodo": {
+      "records_count": 0,
+      "recent": [],
+      "retrieved_at": "2026-12-08T13:58:45Z"
     }
-  }
+  },
+  "status": {
+    "openalex": "ok",
+    "orcid": "ok",
+    "zenodo": "ok"
+  },
+  "checked_at": "2026-12-08T13:58:45Z"
 }
