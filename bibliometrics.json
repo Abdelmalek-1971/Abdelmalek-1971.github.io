@@ -29,10 +29,10 @@
     }
   },
   "status": {
-    "google_scholar": "ok",
+    "google_scholar": "failed: no SerpApi key; profile page HTTP 403 (access not authorised)",
     "scopus": "not configured",
     "web_of_science": "not configured",
     "researchgate": "manual (no API)"
   },
-  "checked_at": "2026-12-08T13:58:45Z"
+  "checked_at": "2026-12-09T07:17:58Z"
 }

@@ -8,16 +8,16 @@
       "i10_index": 41,
       "cited_by_count": 1757,
       "works_count": 140,
-      "retrieved_at": "2026-12-08T13:58:45Z"
+      "retrieved_at": "2026-12-09T07:17:58Z"
     },
     "orcid": {
-      "works_count": 80,
-      "retrieved_at": "2026-12-08T13:58:45Z"
+      "works_count": 81,
+      "retrieved_at": "2026-12-09T07:17:58Z"
     },
     "zenodo": {
       "records_count": 0,
       "recent": [],
-      "retrieved_at": "2026-12-08T13:58:45Z"
+      "retrieved_at": "2026-12-09T07:17:58Z"
     }
   },
   "status": {
@@ -25,5 +25,5 @@
     "orcid": "ok",
     "zenodo": "ok"
   },
-  "checked_at": "2026-12-08T13:58:45Z"
+  "checked_at": "2026-12-09T07:17:58Z"
 }
