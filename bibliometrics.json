@@ -3,11 +3,11 @@
   "orcid": "0000-0003-2552-0427",
   "sources": {
     "google_scholar": {
-      "citations": 2193,
+      "citations": 2197,
       "h_index": 29,
-      "recorded_on": "2026-12-08",
+      "recorded_on": "2026-12-12",
       "method": "api",
-      "retrieved_at": "2026-12-08T13:58:45Z"
+      "retrieved_at": "2026-12-12T12:02:19Z"
     },
     "researchgate": {
       "citations": 1953,
@@ -29,10 +29,10 @@
     }
   },
   "status": {
-    "google_scholar": "failed: no SerpApi key; profile page HTTP 403 (access not authorised)",
+    "google_scholar": "ok",
     "scopus": "not configured",
     "web_of_science": "not configured",
     "researchgate": "manual (no API)"
   },
-  "checked_at": "2026-12-11T11:52:12Z"
+  "checked_at": "2026-12-12T12:02:19Z"
 }

@@ -6,18 +6,18 @@
       "author_id": "https://openalex.org/A5003338270",
       "h_index": 26,
       "i10_index": 41,
-      "cited_by_count": 1760,
-      "works_count": 141,
-      "retrieved_at": "2026-12-11T11:52:12Z"
+      "cited_by_count": 1747,
+      "works_count": 139,
+      "retrieved_at": "2026-12-12T12:02:19Z"
     },
     "orcid": {
       "works_count": 81,
-      "retrieved_at": "2026-12-11T11:52:12Z"
+      "retrieved_at": "2026-12-12T12:02:19Z"
     },
     "zenodo": {
       "records_count": 0,
       "recent": [],
-      "retrieved_at": "2026-12-11T11:52:12Z"
+      "retrieved_at": "2026-12-12T12:02:19Z"
     }
   },
   "status": {
@@ -25,5 +25,5 @@
     "orcid": "ok",
     "zenodo": "ok"
   },
-  "checked_at": "2026-12-11T11:52:12Z"
+  "checked_at": "2026-12-12T12:02:19Z"
 }
