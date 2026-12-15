@@ -10,29 +10,32 @@
       "retrieved_at": "2026-12-15T16:19:27Z"
     },
     "researchgate": {
-      "citations": 1953,
+      "citations": 1955,
       "h_index": 27,
-      "recorded_on": "2026-12-04",
-      "method": "manual"
+      "recorded_on": "2026-12-15",
+      "method": "manual",
+      "entered_at": "2026-12-15T17:16:37Z"
     },
     "web_of_science": {
-      "citations": 1462,
+      "citations": 1481,
       "h_index": 24,
-      "recorded_on": "2026-11-25",
-      "method": "manual"
+      "recorded_on": "2026-12-15",
+      "method": "manual",
+      "entered_at": "2026-12-15T17:16:37Z"
     },
     "scopus": {
-      "citations": 1414,
+      "citations": 1420,
       "h_index": 23,
-      "recorded_on": "2026-12-04",
-      "method": "manual"
+      "recorded_on": "2026-12-15",
+      "method": "manual",
+      "entered_at": "2026-12-15T17:16:37Z"
     }
   },
   "status": {
     "google_scholar": "ok",
-    "scopus": "not configured",
-    "web_of_science": "not configured",
-    "researchgate": "manual (no API)"
+    "scopus": "manual entry",
+    "web_of_science": "manual entry",
+    "researchgate": "manual entry"
   },
   "checked_at": "2026-12-15T16:19:27Z"
 }
