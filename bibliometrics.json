@@ -5,9 +5,9 @@
     "google_scholar": {
       "citations": 2197,
       "h_index": 29,
-      "recorded_on": "2026-12-12",
-      "method": "api",
-      "retrieved_at": "2026-12-12T12:02:19Z"
+      "recorded_on": "2026-12-14",
+      "method": "manual",
+      "entered_at": "2026-12-15T11:35:25Z"
     },
     "researchgate": {
       "citations": 1953,
@@ -29,7 +29,7 @@
     }
   },
   "status": {
-    "google_scholar": "failed: no SerpApi key; profile page HTTP 403 (access not authorised)",
+    "google_scholar": "manual entry",
     "scopus": "not configured",
     "web_of_science": "not configured",
     "researchgate": "manual (no API)"
