@@ -492,6 +492,8 @@ h2::after{content:'';display:block;width:44px;height:2px;background:var(--gold);
       <div class="visit-totals" aria-label="Website visit counts" aria-live="polite">
         <span>Visitors today <b id="visits-today" title="Visits since 01:00 Algeria time (00:00 UTC); GoatCounter refreshes this figure about every four hours">…</b></span>
         <span>Total visitors <b id="visits-total" title="All-time visit count">…</b></span>
+        <span>Thesis downloads <b data-uses="thesis-download" title="Times the thesis PDF was opened from this website">…</b></span>
+        <span>Publications opened <b data-uses="publication-open" title="Clicks from this website to an article page (DOI, arXiv or full text)">…</b></span>
       </div>
     </div>
     <figure class="spec">
@@ -672,7 +674,8 @@ h2::after{content:'';display:block;width:44px;height:2px;background:var(--gold);
         <div><dt>Jury president</dt><dd>Moncef Bouledroua, Université Badji Mokhtar, Annaba</dd></div>
         <div><dt>Subject</dt><dd>Exact solutions of the DKP equation for spin-0 and spin-1 bosons: Aharonov–Bohm and Coulomb potentials, the Dirac oscillator and the Klein paradox</dd></div>
       </dl>
-      <a class="doclink" href="Boumali-these-doctorat-2006.pdf">Read the thesis<span>PDF in French, 100 pages, 0.7 MB</span></a>
+      <a class="doclink" id="thesis-pdf" href="Boumali-these-doctorat-2006.pdf">Read the thesis<span>PDF in French, 100 pages, 0.7 MB</span></a>
+      <p class="sm">Downloads from this website: <b data-uses="thesis-download">…</b></p>
     </div>
     <div>
       <h3 class="coh" style="margin-top:0">Career</h3>
@@ -1432,33 +1435,66 @@ run();
   // start=today&end=today counted only the visits made between 00:00 and 00:59
   // UTC. With "start" alone it counts from 00:00 UTC (01:00 in Algeria) until
   // now. GoatCounter caches each answer for about four hours.
-  const base = 'https://abdelmalek.goatcounter.com/counter/TOTAL.json';
   const parts = new Intl.DateTimeFormat('en-CA', {
     timeZone: 'Africa/Algiers', year: 'numeric', month: '2-digit', day: '2-digit'
   }).formatToParts(new Date());
   const part = name => parts.find(p => p.type === name).value;
   const today = `${part('year')}-${part('month')}-${part('day')}`;
-  async function showCount(id, url) {
+  async function getCount(url) {
+    const response = await fetch(url, {credentials: 'omit', cache: 'no-cache'});
+    const data = await response.json().catch(() => null);
+    // When GoatCounter finds no rows it answers 404 with {"count":"0"}.
+    if (!data || (!response.ok && response.status !== 404)) throw new Error('Counter unavailable');
+    // The count arrives as text with GoatCounter's thousands separator
+    // (a narrow space by default); show it like the other figures on the page.
+    const digits = String(data.count ?? '').replace(/\D/g, '');
+    if (!digits) throw new Error('Invalid count');
+    return Number(digits);
+  }
+  // Thesis downloads and publication clicks are GoatCounter events. Its TOTAL
+  // adds events to page visits, so they are subtracted from the visitor counts.
+  const EVENTS = ['thesis-download', 'publication-open'];
+  const address = (name, start) => {
+    const url = new URL(`https://abdelmalek.goatcounter.com/counter/${name}.json`);
+    if (start) url.searchParams.set('start', start);
+    return url.href;
+  };
+  async function showCounts(id, start) {
+    const [total, ...uses] = await Promise.allSettled(['TOTAL', ...EVENTS].map(name => getCount(address(name, start))));
     const el = document.getElementById(id);
-    try {
-      const response = await fetch(url, {credentials: 'omit', cache: 'no-cache'});
-      const data = await response.json().catch(() => null);
-      // When GoatCounter finds no rows it answers 404 with {"count":"0"}.
-      if (!data || (!response.ok && response.status !== 404)) throw new Error('Counter unavailable');
-      // The count arrives as text with GoatCounter's thousands separator
-      // (a narrow space by default); show it like the other figures on the page.
-      const digits = String(data.count ?? '').replace(/\D/g, '');
-      if (!digits) throw new Error('Invalid count');
-      el.textContent = Number(digits).toLocaleString('en-US');
-    } catch (error) {
+    if (total.status === 'fulfilled') {
+      const events = uses.reduce((sum, use) => sum + (use.value || 0), 0);
+      el.textContent = Math.max(0, total.value - events).toLocaleString('en-US');
+    } else {
       el.textContent = '…';
       el.title = 'Visit count currently unavailable';
     }
+    if (start) return;
+    EVENTS.forEach((name, i) => {
+      for (const out of document.querySelectorAll(`[data-uses="${name}"]`)) {
+        if (uses[i].status === 'fulfilled') out.textContent = uses[i].value.toLocaleString('en-US');
+        else out.title = 'Count currently unavailable';
+      }
+    });
   }
-  const daily = new URL(base);
-  daily.searchParams.set('start', today);
-  showCount('visits-today', daily.href);
-  showCount('visits-total', base);
+  showCounts('visits-today', today);
+  showCounts('visits-total');
+  // Count each use. count.js ignores browsers opted out with #toggle-goatcounter.
+  const record = event => {
+    if (event.type === 'auxclick' && event.button !== 1) return;
+    const link = event.target.closest('#thesis-pdf, #list .pj a');
+    if (!link || !window.goatcounter?.count) return;
+    const thesis = link.id === 'thesis-pdf';
+    window.goatcounter.count({
+      path: thesis ? EVENTS[0] : EVENTS[1],
+      title: thesis ? 'Thesis PDF downloads' : 'Publications opened',
+      referrer: thesis ? '' : link.href, // shows which article in the dashboard
+      event: true,
+      no_session: true
+    });
+  };
+  document.addEventListener('click', record);
+  document.addEventListener('auxclick', record);
   // Opening the site with #toggle-goatcounter stops count.js from counting this
   // browser (the owner's own visits); say so next to the totals.
   window.addEventListener('load', () => {
