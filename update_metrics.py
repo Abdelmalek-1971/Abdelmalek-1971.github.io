@@ -11,6 +11,7 @@ Source           How it is read                           Repository secret(s)
 OpenAlex         REST API                                 OPENALEX_API_KEY (free, advised)
 ORCID, Zenodo    public REST APIs                         none
 Google Scholar   SerpApi; otherwise the public profile    SERPAPI_API_KEY (free plan)
+                 (which also gives the citations of each article)
 Scopus           Author Retrieval API, METRICS view       SCOPUS_API_KEY, SCOPUS_INSTTOKEN
 Web of Science   Starter API, documents of the RID        WOS_STARTER_API_KEY
 ResearchGate     no API: typed into the "Run workflow" form
@@ -46,6 +47,7 @@ MONTHS = ('January', 'February', 'March', 'April', 'May', 'June', 'July',
           'August', 'September', 'October', 'November', 'December')
 USER_AGENT = 'Mozilla/5.0 (compatible; AcademicSiteMetrics/2.0; +https://abdelmalek-1971.github.io)'
 WOS_STARTER = 'https://api.clarivate.com/apis/wos-starter/v1/documents'
+SCHOLAR_ARTICLES = {}  # article id on Google Scholar -> times cited, when the profile could be read
 
 try:
     from zoneinfo import ZoneInfo
@@ -249,7 +251,7 @@ def scholar_via_serpapi(key):
 
 
 def scholar_profile_page():
-    page = fetch('https://scholar.google.com/citations', {'user': SCHOLAR_ID, 'hl': 'en'},
+    page = fetch('https://scholar.google.com/citations', {'user': SCHOLAR_ID, 'hl': 'en', 'pagesize': 100},
                  headers={'Accept-Language': 'en'}, as_json=False)
     if re.search(r'gs_captcha|unusual traffic|recaptcha|/sorry/', page, re.I):
         raise Rejected('blocked by a CAPTCHA')
@@ -259,7 +261,24 @@ def scholar_profile_page():
     cells = re.findall(r'<td class="gsc_rsb_std"[^>]*>([^<]*)</td>', page)  # all, since, all, since, ...
     if len(cells) < 3:
         raise Rejected('statistics table not found')
-    return bib_record(cells[0], cells[2])
+    record = bib_record(cells[0], cells[2])
+    try:
+        SCHOLAR_ARTICLES.update(scholar_rows(page))
+    except Exception as exc:  # the totals above stay valid
+        print('::notice::Google Scholar, citations per article: ' + describe(exc))
+    return record
+
+
+def scholar_rows(page):
+    """{article id: times cited} for the articles on the profile page (the 100 most cited)."""
+    found = {}
+    for row in re.findall(r'<tr[^>]*\bgsc_a_tr\b[^>]*>(.*?)</tr>', page, re.S):
+        row = html.unescape(row)
+        article = re.search('citation_for_view=' + re.escape(SCHOLAR_ID) + r'(?::|%3A)([\w-]+)', row)
+        cell = re.search(r'\bgsc_a_ac\b[^>]*>([^<]*)<', row)
+        if article and cell:
+            found[article.group(1)] = number(cell.group(1).strip() or 0)  # empty = not cited yet
+    return found
 
 
 def scopus():
@@ -399,6 +418,11 @@ def update_row(text, key, item, status, missing):
     body = row.group(2)
     method = 'api' if item.get('method') == 'api' else 'manual'
     mode = 'Retrieved automatically' if method == 'api' else 'Verified manual snapshot'
+    # set only when the citations are more recent than the h-index (ResearchGate shows it to members only)
+    h_date = item.get('h_index_recorded_on')
+    h_date = h_date if h_date and h_date != item['recorded_on'] else ''
+    if h_date:
+        mode += f' · h-index read on {h_date}'
     if method == 'api' and unsuccessful(status):
         mode += ' · latest daily attempt did not succeed'
     replacements = [
@@ -406,7 +430,7 @@ def update_row(text, key, item, status, missing):
         (r'<td class="n" data-metric="h_index">[^<]*</td>', f'<td class="n" data-metric="h_index">{item["h_index"]:,}</td>'),
         (r'<small class="metric-date"[^>]*>[^<]*</small>',
          f'<small class="metric-date" data-date="{item["recorded_on"]}">Recorded: {item["recorded_on"]}</small>'),
-        (r'<small class="metric-mode"[^>]*>[^<]*</small>', f'<small class="metric-mode" data-method="{method}">{mode}</small>'),
+        (r'<small class="metric-mode"[^>]*>[^<]*</small>', f'<small class="metric-mode" data-method="{method}" data-h-date="{h_date}">{mode}</small>'),
     ]
     for pattern, new in replacements:
         body, count = re.subn(pattern, lambda _m, new=new: new, body)
@@ -416,7 +440,34 @@ def update_row(text, key, item, status, missing):
     return text[:row.start(2)] + body + text[row.end(2):]
 
 
-def update_page(live, snap):
+def update_articles(text, cited, missing):
+    """Write the Google Scholar citations of each publication into the list on the page."""
+    block = re.search(r'(<script type="application/json" id="data">)(.*?)(</script>)', text, re.S)
+    if not block:
+        missing.append('publication data')
+        return text
+    data, matched = json.loads(block.group(2)), 0
+    for pub in data['pubs']:
+        ids = pub.get('gs') or []  # the article and, if any, its duplicate entries
+        known = [cited[i] for i in ids if i in cited]
+        if not known:
+            continue
+        matched += 1
+        before, after = pub.get('g') or 0, max(known)
+        if len(known) < len(ids):
+            after = max(before, after)
+        if before < 10 or after >= before / 2:  # a collapse is a reading error, not news
+            pub['g'] = after
+    if matched < 20:
+        missing.append(f'citations per article: only {matched} publications recognised, nothing changed')
+        return text
+    data['scholar_on'] = TODAY
+    print(f'Google Scholar: citations of {matched} publications refreshed.')
+    body = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+    return text[:block.start(2)] + body + text[block.end(2):]
+
+
+def update_page(live, snap, cited=None):
     """Write the stored figures into index.html; returns the anchors that were not found."""
     path = ROOT / 'index.html'
     original = path.read_text(encoding='utf-8')
@@ -466,6 +517,11 @@ def update_page(live, snap):
                               text, flags=re.S)
         if count != 1:
             missing.append('live-zenodo-list')
+    if cited:
+        try:
+            text = update_articles(text, cited, missing)
+        except Exception as exc:
+            missing.append('citations per article: ' + describe(exc))
     if live.get('checked_at'):
         text = set_element(text, 'refresh-attempt', 'Last daily update: ' + algiers_stamp(live['checked_at']) + '.',
                            missing=missing)
@@ -561,7 +617,8 @@ def main(argv):
     live['checked_at'] = snap['checked_at'] = NOW
     save('metrics.json', live)
     save('bibliometrics.json', snap)
-    report(live, snap, update_page(live, snap))
+    cited = SCHOLAR_ARTICLES if snap['status']['google_scholar'] == 'ok' else None
+    report(live, snap, update_page(live, snap, cited))
     return 0
 
 

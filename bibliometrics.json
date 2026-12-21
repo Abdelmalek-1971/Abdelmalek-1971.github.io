@@ -3,18 +3,19 @@
   "orcid": "0000-0003-2552-0427",
   "sources": {
     "google_scholar": {
-      "citations": 2197,
+      "citations": 2203,
       "h_index": 29,
-      "recorded_on": "2026-12-20",
-      "method": "api",
-      "retrieved_at": "2026-12-20T01:31:45Z"
+      "recorded_on": "2026-12-21",
+      "method": "manual",
+      "entered_at": "2026-12-21T12:25:00Z"
     },
     "researchgate": {
-      "citations": 1955,
+      "citations": 1962,
       "h_index": 27,
-      "recorded_on": "2026-12-15",
+      "recorded_on": "2026-12-21",
       "method": "manual",
-      "entered_at": "2026-12-15T17:16:37Z"
+      "entered_at": "2026-12-21T12:25:00Z",
+      "h_index_recorded_on": "2026-12-15"
     },
     "web_of_science": {
       "citations": 1481,
@@ -26,13 +27,13 @@
     "scopus": {
       "citations": 1420,
       "h_index": 23,
-      "recorded_on": "2026-12-15",
+      "recorded_on": "2026-12-21",
       "method": "manual",
-      "entered_at": "2026-12-15T17:16:37Z"
+      "entered_at": "2026-12-21T12:25:00Z"
     }
   },
   "status": {
-    "google_scholar": "failed: no SerpApi key; profile page HTTP 403 (access not authorised)",
+    "google_scholar": "manual entry",
     "scopus": "not configured",
     "web_of_science": "not configured",
     "researchgate": "manual (no API)"
