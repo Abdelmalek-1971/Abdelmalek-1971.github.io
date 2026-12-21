@@ -6,8 +6,8 @@
       "citations": 2203,
       "h_index": 29,
       "recorded_on": "2026-12-21",
-      "method": "manual",
-      "entered_at": "2026-12-21T12:25:00Z"
+      "method": "api",
+      "retrieved_at": "2026-12-21T22:06:44Z"
     },
     "researchgate": {
       "citations": 1962,
@@ -33,10 +33,10 @@
     }
   },
   "status": {
-    "google_scholar": "failed: no SerpApi key; profile page HTTP 403 (access not authorised)",
+    "google_scholar": "ok",
     "scopus": "failed: HTTP 401 (key rejected or not entitled)",
     "web_of_science": "not configured",
     "researchgate": "manual (no API)"
   },
-  "checked_at": "2026-12-21T21:46:14Z"
+  "checked_at": "2026-12-21T22:06:44Z"
 }
