@@ -233,7 +233,7 @@ def google_scholar():
 
 def scholar_via_serpapi(key):
     d = fetch('https://serpapi.com/search.json', {'engine': 'google_scholar_author', 'author_id': SCHOLAR_ID,
-                                                  'hl': 'en', 'no_cache': 'true', 'api_key': key})
+                                                  'hl': 'en', 'num': 100, 'no_cache': 'true', 'api_key': key})
     if d.get('error'):
         raise Rejected(str(d['error'])[:100])
     if SURNAME not in str((d.get('author') or {}).get('name', '')).lower():
@@ -247,7 +247,16 @@ def scholar_via_serpapi(key):
     citations = named.get('citations', ordered[0] if ordered else None)
     h_index = next((named[k] for k in ('h_index', 'indice_h', 'h-index') if k in named),
                    ordered[1] if len(ordered) > 1 else None)
-    return bib_record(citations, h_index)
+    record = bib_record(citations, h_index)
+    try:  # the 100 most cited articles come with the same request
+        for row in d.get('articles') or []:
+            owner, _, article = str(row.get('citation_id', '')).partition(':')
+            if owner == SCHOLAR_ID and article:
+                SCHOLAR_ARTICLES[article] = number((row.get('cited_by') or {}).get('value') or 0)
+    except Exception as exc:  # the totals above stay valid
+        SCHOLAR_ARTICLES.clear()
+        print('::notice::Google Scholar, citations per article: ' + describe(exc))
+    return record
 
 
 def scholar_profile_page():
