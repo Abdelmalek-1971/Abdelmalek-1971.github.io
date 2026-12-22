@@ -12,7 +12,8 @@ OpenAlex         REST API                                 OPENALEX_API_KEY (free
 ORCID, Zenodo    public REST APIs                         none
 Google Scholar   SerpApi; otherwise the public profile    SERPAPI_API_KEY (free plan)
                  (which also gives the citations of each article)
-Scopus           Author Retrieval API, METRICS view       SCOPUS_API_KEY, SCOPUS_INSTTOKEN
+Scopus           Author Retrieval API, METRICS view;      SCOPUS_API_KEY, SCOPUS_INSTTOKEN
+                 if refused, Scopus Search API (free key)
 Web of Science   Starter API, documents of the RID        WOS_STARTER_API_KEY
 ResearchGate     no API: typed into the "Run workflow" form
 
@@ -295,8 +296,13 @@ def scopus():
     token = os.getenv('SCOPUS_INSTTOKEN', '').strip()
     if token:
         headers['X-ELS-Insttoken'] = token
-    # METRICS is the view that is not restricted by subscription entitlements.
-    reply = fetch('https://api.elsevier.com/content/author/author_id/' + SCOPUS_ID, {'view': 'METRICS'}, headers)
+    try:
+        reply = fetch('https://api.elsevier.com/content/author/author_id/' + SCOPUS_ID, {'view': 'METRICS'}, headers)
+    except HTTPError as exc:
+        if exc.code not in (401, 403):
+            raise
+        # The author profile needs an institutional subscription; the document search does not.
+        return scopus_by_search(headers)
     profile = reply['author-retrieval-response']
     profile = profile[0] if isinstance(profile, list) else profile
     core = profile['coredata']
@@ -304,6 +310,29 @@ def scopus():
         raise Rejected('author mismatch')
     # citation-count = all citations; cited-by-count = number of citing documents (not used)
     return bib_record(core.get('citation-count', core.get('citations-count')), profile.get('h-index'))
+
+
+def scopus_by_search(headers):
+    """Citations and h-index worked out from the author's documents in Scopus Search."""
+    cited, start, total = {}, 0, 0
+    while start < 1000:
+        d = fetch('https://api.elsevier.com/content/search/scopus',
+                  {'query': f'AU-ID({SCOPUS_ID})', 'view': 'STANDARD', 'count': 25, 'start': start},
+                  headers)['search-results']
+        total = number(d['opensearch:totalResults'])
+        entries = [e for e in d.get('entry') or [] if 'error' not in e]
+        for entry in entries:
+            cited[entry['dc:identifier']] = number(entry['citedby-count'])
+        start += len(entries)
+        if not entries or start >= total:
+            break
+        time.sleep(0.5)
+    if total == 0:
+        raise Rejected('no documents found for the Scopus author ID')
+    if len(cited) != total:
+        raise Rejected(f'incomplete document list ({len(cited)} of {total})')
+    counts = sorted(cited.values(), reverse=True)
+    return bib_record(sum(counts), sum(1 for rank, c in enumerate(counts, 1) if c >= rank))
 
 
 def web_of_science():

@@ -440,6 +440,17 @@ h2::after{content:'';display:block;width:44px;height:2px;background:var(--gold);
 .co li{padding:0;align-items:baseline}
 .conm{flex:1 1 auto;min-height:38px;padding:7px 0;border:0;background:none;color:var(--ink);text-align:left}
 .conm:hover{color:var(--link);text-decoration:underline;text-underline-offset:.2em}
+/* Articles per journal: each name lists the articles published there */
+.journals{margin:0 0 26px}
+.journals .coh{margin-top:0}
+.journals .co{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px}
+.journals .conm{font-style:italic;line-height:1.4}
+.journals .conm[aria-pressed=true]{color:var(--link);font-weight:600}
+.journals .co b{flex:none;color:var(--link);font-weight:600;font-size:16px;white-space:nowrap}
+.journals .co small{font-weight:400;font-size:13px;color:var(--mut)}
+.journals .co.short li.few{display:none}
+@media(max-width:699px){.journals .co{grid-template-columns:minmax(0,1fr)}}
+@media print{.journals .co.short li.few{display:flex}}
 /* Citations of each publication: Google Scholar, then Web of Science */
 .pc small{display:block;font-size:13px;line-height:1.4;color:var(--mut);white-space:nowrap}
 .pc b,#cross-database-metrics tfoot td.n{font-variant-numeric:lining-nums tabular-nums}
@@ -1059,6 +1070,12 @@ h2::after{content:'';display:block;width:44px;height:2px;background:var(--gold);
 
 <section class="band" id="publications">
   <div class="head"><h2>Publications</h2><p id="pubsum"></p></div>
+  <div class="journals" id="journals">
+    <h3 class="coh">Articles by journal</h3>
+    <ul class="co short" id="jl"></ul>
+    <p class="sm" id="jsum" style="margin:8px 0 0"></p>
+    <button type="button" class="link" id="jmore" aria-controls="jl" aria-expanded="false" style="padding:0"></button>
+  </div>
   <div class="tools">
     <label for="q" style="position:absolute;left:-9999px">Search publications</label>
     <input id="q" type="search" placeholder="Search titles, co-authors, journals" autocomplete="off">
@@ -1287,7 +1304,16 @@ const surname=n=>n.replace(/^(?:\S{1,3}\.\s+)+/,'');
 $('#co').innerHTML=[...co].sort((a,b)=>b[1]-a[1]||surname(a[0]).localeCompare(surname(b[0]),'en')).map(([n,c])=>`<li><button type="button" class="conm" data-co="${esc(n)}" aria-label="${esc(n)}: show ${c} shared ${c===1?'publication':'publications'}">${esc(n)}</button><b>${c}</b></li>`).join('');
 $('#cosum').textContent=`All ${co.size} co-authors, with the number of publications shared with each: journal articles, articles in press and preprints. Choose a name to see them.`;
 $('#nco').textContent=`Publications with ${co.size} co-authors in Algeria and abroad`;
-const S={q:'',type:'all',solo:false,arx:false,sort:'new',eq:'',th:''};
+const S={q:'',type:'all',solo:false,arx:false,sort:'new',eq:'',th:'',j:''};
+// Articles per journal, counted from the publication list, so it follows every update of it.
+const jn=new Map();
+for(const p of [...arts,...press]){const o=jn.get(p.j)||{n:0,press:0};o[isPress(p)?'press':'n']++;jn.set(p.j,o)}
+const jl=[...jn].sort((a,b)=>b[1].n-a[1].n||a[0].localeCompare(b[0],'en')), few=jl.filter(x=>x[1].n<2).length, ncor=arts.filter(p=>/^Correction/.test(p.x)).length;
+$('#jl').innerHTML=jl.map(([j,o])=>`<li${o.n<2?' class="few"':''}><button type="button" class="conm" data-j="${esc(j)}" aria-pressed="false">${esc(j)}</button><b>${o.n}${o.press?` <small>+ ${o.press} in press</small>`:''}</b></li>`).join('');
+$('#jsum').textContent=`${arts.length} articles in ${nj} journals${ncor?`, including ${ncor} published corrections`:''}. Choose a journal to see its articles.`;
+const jlab=()=>{const c=$('#jl').classList.contains('short');$('#jmore').textContent=c?`Show the ${few} journals with one article`:'Show fewer journals';$('#jmore').setAttribute('aria-expanded',String(!c))};
+$('#jmore').hidden=!few;jlab();
+$('#jmore').addEventListener('click',()=>{$('#jl').classList.toggle('short');jlab()});
 const count=(key,v)=>P.filter(p=>p[key].includes(v)).length;
 const chipRow=(id,defs,key)=>{$(id+' .cw').insertAdjacentHTML('beforeend',defs.map(d=>`<button type="button" class="chip" data-k="${key}" data-v="${d[0]}" aria-pressed="false">${esc(d[1])}<i>${count(key,d[0])}</i></button>`).join(''))};
 chipRow('#eqchips',EQ,'eq');chipRow('#thchips',TH,'th');
@@ -1301,11 +1327,11 @@ const item=p=>{
 let cur=[];
 const render=()=>{
   const q=norm(S.q.trim());
-  cur=P.filter(p=>(S.type==='all'||p.k===S.type)&&(!S.solo||p.a===ME)&&(!S.arx||p.ax)&&(!S.eq||p.eq.includes(S.eq))&&(!S.th||p.th.includes(S.th))&&(!q||p.s.includes(q)));
+  cur=P.filter(p=>(S.type==='all'||p.k===S.type)&&(!S.solo||p.a===ME)&&(!S.arx||p.ax)&&(!S.eq||p.eq.includes(S.eq))&&(!S.th||p.th.includes(S.th))&&(!S.j||(p.k==='a'&&p.j===S.j))&&(!q||p.s.includes(q)));
   cur.sort(S.sort==='cited'?byCites:byNew);
-  const active=!!(q||S.type!=='all'||S.solo||S.arx||S.eq||S.th);
+  const active=!!(q||S.type!=='all'||S.solo||S.arx||S.eq||S.th||S.j);
   $('#reset').hidden=!active;
-  $('#count').textContent=active?`Showing ${cur.length} of ${P.length} publications`:`Showing all ${P.length} publications`;
+  $('#count').textContent=active?`Showing ${cur.length} of ${P.length} publications${S.j?' · '+S.j:''}`:`Showing all ${P.length} publications`;
   let h='';
   if(!cur.length)h=`<p class="empty">No publications match these filters. Clear the search or choose another topic.</p>`;
   else if(S.sort==='cited')h=`<ol class="items">${cur.map(item).join('')}</ol>`;
@@ -1314,6 +1340,7 @@ const render=()=>{
   $('#list').innerHTML=h;
   for(const b of document.querySelectorAll('.seg button'))b.setAttribute('aria-pressed',String(b.dataset.type===S.type));
   for(const b of document.querySelectorAll('.chip'))b.setAttribute('aria-pressed',String(S[b.dataset.k]===b.dataset.v));
+  for(const b of document.querySelectorAll('[data-j]'))b.setAttribute('aria-pressed',String(S.j===b.dataset.j));
   $('#q').value=S.q;$('#solo').checked=S.solo;$('#arx').checked=S.arx;$('#sort').value=S.sort;
 };
 $('#q').addEventListener('input',e=>{S.q=e.target.value;render()});
@@ -1322,15 +1349,16 @@ $('#arx').addEventListener('change',e=>{S.arx=e.target.checked;render()});
 $('#sort').addEventListener('change',e=>{S.sort=e.target.value;render()});
 for(const b of document.querySelectorAll('.seg button'))b.addEventListener('click',()=>{S.type=b.dataset.type;render()});
 for(const b of document.querySelectorAll('.chip'))b.addEventListener('click',()=>{const k=b.dataset.k;S[k]=S[k]===b.dataset.v?'':b.dataset.v;render()});
-$('#reset').addEventListener('click',()=>{Object.assign(S,{q:'',type:'all',solo:false,arx:false,eq:'',th:''});render()});
+$('#reset').addEventListener('click',()=>{Object.assign(S,{q:'',type:'all',solo:false,arx:false,eq:'',th:'',j:''});render()});
 for(const a of document.querySelectorAll('.areas [data-th]')){
   const v=a.dataset.th,n=count('th',v);
   a.insertAdjacentHTML('beforeend',`<button type="button" class="link" style="padding:0">Show ${n} publications</button>`);
-  a.querySelector('button').addEventListener('click',()=>{Object.assign(S,{q:'',type:'all',solo:false,arx:false,eq:'',th:v});render();$('#publications').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
+  a.querySelector('button').addEventListener('click',()=>{Object.assign(S,{q:'',type:'all',solo:false,arx:false,eq:'',th:v,j:''});render();$('#publications').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
 }
-$('#co').addEventListener('click',e=>{const b=e.target.closest('[data-co]');if(!b)return;Object.assign(S,{q:b.dataset.co,type:'all',solo:false,arx:false,eq:'',th:''});render();$('#publications').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
+$('#jl').addEventListener('click',e=>{const b=e.target.closest('[data-j]');if(!b)return;const j=S.j===b.dataset.j?'':b.dataset.j;Object.assign(S,{q:'',type:'all',solo:false,arx:false,eq:'',th:'',j});render();if(j)$('#publications .status').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
+$('#co').addEventListener('click',e=>{const b=e.target.closest('[data-co]');if(!b)return;Object.assign(S,{q:b.dataset.co,type:'all',solo:false,arx:false,eq:'',th:'',j:''});render();$('#publications').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
 {const a=document.querySelector('.areas [data-eq]');a.insertAdjacentHTML('beforeend','<button type="button" class="link" style="padding:0">Browse by equation</button>');
-a.querySelector('button').addEventListener('click',()=>{Object.assign(S,{q:'',type:'all',solo:false,arx:false,eq:'',th:''});render();$('#publications').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});$('#eqchips .chip').focus({preventScroll:true})})}
+a.querySelector('button').addEventListener('click',()=>{Object.assign(S,{q:'',type:'all',solo:false,arx:false,eq:'',th:'',j:''});render();$('#publications').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});$('#eqchips .chip').focus({preventScroll:true})})}
 const msg=(t,b=$('#copy'))=>{const o=b.dataset.label||(b.dataset.label=b.textContent);b.textContent=t;setTimeout(()=>{b.textContent=o},2400)};
 $('#copy').addEventListener('click',async()=>{
   const txt=cur.map((p,i)=>`${i+1}. ${p.a}, “${p.t}”, ${p.k==='p'&&p.ax?'preprint':p.j} (${p.d})${p.doi?', https://doi.org/'+p.doi:p.url?', '+p.url:''}${p.ax?', arXiv:'+p.ax:''}.`).join('\n');
@@ -1340,7 +1368,7 @@ $('#copy').addEventListener('click',async()=>{
 render();
 let hosted=false;try{hosted=window.self===window.top}catch(e){hosted=false}
 if(hosted)for(const b of document.querySelectorAll('[data-host]'))b.hidden=false;
-$('#pdf').addEventListener('click',()=>{Object.assign(S,{q:'',type:'all',solo:false,arx:false,eq:'',th:'',sort:'new'});render();setTimeout(()=>{try{window.print()}catch(e){}},60)});
+$('#pdf').addEventListener('click',()=>{Object.assign(S,{q:'',type:'all',solo:false,arx:false,eq:'',th:'',j:'',sort:'new'});render();setTimeout(()=>{try{window.print()}catch(e){}},60)});
 const bx=s=>String(s).replace(/[{}]/g,'').replace(/([&%_#$])/g,'\\$1');
 const MON=['','jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];
 const bibOf=list=>{const n={};return list.map(p=>{n[p.y]=(n[p.y]||0)+1;const key=`boumali${p.y}_${n[p.y]}`;
@@ -1423,6 +1451,26 @@ run();
   }
 })();
 </script>
+<!-- Owner's own visits. Opening the site once with #owner on a device stops this
+     browser from being counted from then on; #owner-off counts it again. It must
+     stay above count.js, which skips browsers where skipgc is "t". -->
+<script>
+(() => {
+  const apply = () => {
+    const owner = location.hash === '#owner';
+    if (!owner && location.hash !== '#owner-off') return;
+    try {
+      if (owner) localStorage.setItem('skipgc', 't');
+      else localStorage.removeItem('skipgc');
+    } catch (error) { return; /* storage blocked: leave the address as it is */ }
+    // Clean the address so that a link copied from here does not opt others out.
+    history.replaceState(null, '', location.pathname + location.search);
+    window.dispatchEvent(new Event('ownerchange'));
+  };
+  apply();
+  window.addEventListener('hashchange', apply);
+})();
+</script>
 <!-- GoatCounter: private aggregate traffic analytics -->
 <script data-goatcounter="https://abdelmalek.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 
@@ -1479,7 +1527,7 @@ run();
   }
   showCounts('visits-today', today);
   showCounts('visits-total');
-  // Count each use. count.js ignores browsers opted out with #toggle-goatcounter.
+  // Count each use. count.js ignores browsers opted out with #owner.
   const record = event => {
     if (event.type === 'auxclick' && event.button !== 1) return;
     const link = event.target.closest('#thesis-pdf, #list .pj a');
@@ -1495,17 +1543,18 @@ run();
   };
   document.addEventListener('click', record);
   document.addEventListener('auxclick', record);
-  // Opening the site with #toggle-goatcounter stops count.js from counting this
-  // browser (the owner's own visits); say so next to the totals.
-  window.addEventListener('load', () => {
-    try {
-      if (localStorage.getItem('skipgc') !== 't') return;
-      const note = document.createElement('span');
-      note.id = 'visits-self';
-      note.textContent = 'Visits from this browser are not counted';
-      document.querySelector('.visit-totals').append(note);
-    } catch (error) { /* storage unavailable: nothing to show */ }
-  });
+  // Browsers opted out with #owner (or GoatCounter's #toggle-goatcounter) are
+  // not counted; say so next to the totals, on those browsers only.
+  const showOwner = () => {
+    document.getElementById('visits-self')?.remove();
+    try { if (localStorage.getItem('skipgc') !== 't') return; } catch (error) { return; }
+    const note = document.createElement('span');
+    note.id = 'visits-self';
+    note.textContent = 'Your own visits from this browser are not counted';
+    document.querySelector('.visit-totals').append(note);
+  };
+  window.addEventListener('load', showOwner);
+  window.addEventListener('ownerchange', showOwner);
 })();
 </script>
 
