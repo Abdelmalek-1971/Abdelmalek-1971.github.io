@@ -5,9 +5,9 @@
     "google_scholar": {
       "citations": 2203,
       "h_index": 29,
-      "recorded_on": "2026-12-21",
+      "recorded_on": "2026-12-22",
       "method": "api",
-      "retrieved_at": "2026-12-21T22:06:44Z"
+      "retrieved_at": "2026-12-22T03:37:09Z"
     },
     "researchgate": {
       "citations": 1962,
@@ -38,5 +38,5 @@
     "web_of_science": "not configured",
     "researchgate": "manual (no API)"
   },
-  "checked_at": "2026-12-21T22:06:44Z"
+  "checked_at": "2026-12-22T03:37:09Z"
 }
