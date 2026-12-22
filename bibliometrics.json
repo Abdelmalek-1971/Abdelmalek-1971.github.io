@@ -7,7 +7,7 @@
       "h_index": 29,
       "recorded_on": "2026-12-22",
       "method": "api",
-      "retrieved_at": "2026-12-22T03:37:09Z"
+      "retrieved_at": "2026-12-22T07:43:54Z"
     },
     "researchgate": {
       "citations": 1962,
@@ -34,9 +34,9 @@
   },
   "status": {
     "google_scholar": "ok",
-    "scopus": "failed: HTTP 401 (key rejected or not entitled)",
+    "scopus": "failed: HTTP 403 (access not authorised)",
     "web_of_science": "not configured",
     "researchgate": "manual (no API)"
   },
-  "checked_at": "2026-12-22T03:37:09Z"
+  "checked_at": "2026-12-22T07:43:54Z"
 }
