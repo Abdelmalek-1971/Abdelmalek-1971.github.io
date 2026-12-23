@@ -6,24 +6,24 @@
       "author_id": "https://openalex.org/A5003338270",
       "h_index": 26,
       "i10_index": 41,
-      "cited_by_count": 1760,
+      "cited_by_count": 1763,
       "works_count": 139,
-      "retrieved_at": "2026-12-22T07:43:54Z"
+      "retrieved_at": "2026-12-23T02:59:09Z"
     },
     "orcid": {
       "works_count": 83,
-      "retrieved_at": "2026-12-22T07:43:54Z"
+      "retrieved_at": "2026-12-23T02:59:09Z"
     },
     "zenodo": {
       "records_count": 0,
       "recent": [],
-      "retrieved_at": "2026-12-22T03:37:09Z"
+      "retrieved_at": "2026-12-23T02:59:09Z"
     }
   },
   "status": {
     "openalex": "ok",
     "orcid": "ok",
-    "zenodo": "failed: timed out"
+    "zenodo": "ok"
   },
-  "checked_at": "2026-12-22T07:43:54Z"
+  "checked_at": "2026-12-23T02:59:09Z"
 }
