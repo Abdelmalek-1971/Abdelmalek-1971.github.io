@@ -545,11 +545,11 @@ h2::after{content:'';display:block;width:44px;height:2px;background:var(--gold);
         </figcaption>
       </figure>
       <figure class="plasma-video">
-        <div class="sim"><video controls muted playsinline preload="none" poster="plasma_between_cells-poster.jpg" aria-label="Particle-level illustration of electron motion and energy exchange between neighboring hot and cool plasma cells"><source src="plasma_between_cells.mp4" type="video/mp4">Your browser does not support embedded video.</video></div>
+        <div class="sim"><video controls muted playsinline preload="none" poster="plasma_between_cells-poster.jpg" aria-label="Particle-level illustration of electron motion and energy exchange between neighboring hot and cool plasma cells" onloadedmetadata="this.closest('figure').querySelector('figcaption a').href=this.currentSrc"><source src="plasma_between_cells_compressed.mp4" type="video/mp4"><source src="plasma_between_cells.mp4" type="video/mp4">Your browser does not support embedded video.</video></div>
         <figcaption>
           <h3>Electron motion and heat exchange between cells</h3>
           <p>At the particle level, electrons cross the artificial cell boundaries in both directions, while the heavier protons move much more slowly in the illustrated time interval. Electrons originating in the hotter cell carry more energy on average, producing net heat transfer to the cooler cell. In the absence of sustained temperature renewal, mixing drives the local inverse temperatures toward one another.</p>
-          <a href="plasma_between_cells.mp4">Open animation (MP4 · 40 s)</a>
+          <a href="plasma_between_cells_compressed.mp4">Open animation (MP4 · 40 s)</a>
         </figcaption>
       </figure>
     </div>
