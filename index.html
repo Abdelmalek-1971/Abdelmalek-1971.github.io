@@ -437,6 +437,22 @@ h2::after{content:'';display:block;width:44px;height:2px;background:var(--gold);
 .sim-src{display:block;margin-top:8px}
 .sim-src .specbtn{margin-left:0;margin-right:14px}
 .spec figcaption b{color:var(--dink);font-weight:600}
+
+/* Research spotlight: network-coupled suprathermal plasma */
+.plasma-spotlight{margin-top:clamp(24px,4vw,44px);padding:clamp(16px,2.5vw,26px);border:1px solid var(--drule);border-radius:13px;background:#0a182536}
+.plasma-spotlight h2{font-family:var(--serif);font-size:clamp(24px,3vw,34px);line-height:1.2;color:var(--dink);margin:0 0 10px}
+.plasma-intro,.plasma-note{font-size:14px;color:var(--dmut);line-height:1.65;max-width:100ch}
+.plasma-videos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,28px);margin:18px 0}
+.plasma-video{min-width:0;margin:0}
+.plasma-video .sim{background:#0a1825}
+.plasma-video .sim video{background:#0a1825}
+.plasma-video h3{font-size:16px;color:var(--dink);margin:14px 0 6px;line-height:1.4}
+.plasma-video figcaption{font-size:14px;color:var(--dmut);line-height:1.65}
+.plasma-video a{display:inline-block;margin-top:6px;color:var(--acc);font-size:13px}
+.plasma-note{border-top:1px solid var(--drule);padding-top:12px;margin:0}
+@media(max-width:759px){.plasma-videos{grid-template-columns:minmax(0,1fr)}}
+@media print{.plasma-spotlight{display:none!important}}
+
 /* All co-authors: each name lists the shared publications */
 .co li{padding:0;align-items:baseline}
 .conm{flex:1 1 auto;min-height:38px;padding:7px 0;border:0;background:none;color:var(--ink);text-align:left}
@@ -515,6 +531,30 @@ h2::after{content:'';display:block;width:44px;height:2px;background:var(--gold);
         <span class="sim-src">Animated workflow of the proposed experiment, a schematic rather than laboratory footage, for <a href="https://doi.org/10.1007/s10909-026-03376-w" rel="noopener">Boumali &amp; Jafari, <i>J. Low Temp. Phys.</i> 222, 46 (2026)</a>.<br><button type="button" class="specbtn" id="specbtn">Pause animation</button><button type="button" class="specbtn" id="simfull">Full screen</button></span></figcaption>
     </figure>
   </div>
+  <section class="plasma-spotlight" id="plasma-network-spotlight" aria-labelledby="plasma-spotlight-title">
+    <p class="spec-kicker">Research spotlight · Plasma physics and complex networks</p>
+    <h2 id="plasma-spotlight-title">Network-coupled suprathermal plasmas</h2>
+    <p class="plasma-intro">How can a plasma maintain a broad distribution of local temperatures while particles and energy move between regions? This research explores a coarse-grained network of plasma cells, combining superstatistics and hyperstatistics with spatial exchange and local renewal. The network representation connects microscopic motion to statistical temperature fluctuations, temporal correlations and transport.</p>
+    <div class="plasma-videos">
+      <figure class="plasma-video">
+        <div class="sim"><video controls muted playsinline preload="none" poster="real_plasma_150_cells-poster.jpg" aria-label="Simulation of temperature fluctuations, parcel swaps and renewal in a magnetized plasma partitioned into 150 cells"><source src="real_plasma_150_cells.mp4" type="video/mp4">Your browser does not support embedded video.</video></div>
+        <figcaption>
+          <h3>From a turbulent plasma to a network of 150 cells</h3>
+          <p>A magnetized plasma is visualized as hot and cool parcels, then partitioned into 150 coarse-grained cells. Bright regions represent higher temperatures and smaller inverse-temperature parameter <i>β</i>. Eddy-driven parcel swaps redistribute local <i>β</i> values, while renewal models the processes that sustain temperature fluctuations. The animation illustrates the physical motivation for the exchange-and-renewal network model.</p>
+          <a href="real_plasma_150_cells.mp4">Open animation (MP4 · 38 s)</a>
+        </figcaption>
+      </figure>
+      <figure class="plasma-video">
+        <div class="sim"><video controls muted playsinline preload="none" poster="plasma_between_cells-poster.jpg" aria-label="Particle-level illustration of electron motion and energy exchange between neighboring hot and cool plasma cells"><source src="plasma_between_cells.mp4" type="video/mp4">Your browser does not support embedded video.</video></div>
+        <figcaption>
+          <h3>Electron motion and heat exchange between cells</h3>
+          <p>At the particle level, electrons cross the artificial cell boundaries in both directions, while the heavier protons move much more slowly in the illustrated time interval. Electrons originating in the hotter cell carry more energy on average, producing net heat transfer to the cooler cell. In the absence of sustained temperature renewal, mixing drives the local inverse temperatures toward one another.</p>
+          <a href="plasma_between_cells.mp4">Open animation (MP4 · 40 s)</a>
+        </figcaption>
+      </figure>
+    </div>
+    <p class="plasma-note"><strong>Research objective.</strong> Distinguish the stationary suprathermal velocity distribution from the network dynamics that generate spatiotemporal correlations. In the exchange-and-renewal model, the graph can change temporal and spatial correlations without changing the stationary one-cell marginal; this provides a route to investigating network-dependent transport and statistical identifiability. Both videos are illustrative computational realizations, not experimental footage. The parcel-swap model and particle-level heat exchange are distinct descriptions.</p>
+  </section>
   <div class="metrics">
     <div><b id="hero-mean-h">26</b><span>Mean h-index · 4 databases</span></div>
     <div><b id="hero-mean-citations">1,766</b><span>Mean citations · 4 databases</span></div>
@@ -563,7 +603,7 @@ h2::after{content:'';display:block;width:44px;height:2px;background:var(--gold);
         <div data-th="curved"><h3>Curved and topological spacetimes</h3><p>Cosmic strings with dislocation and torsion; Rindler, Schwarzschild and Kaluza–Klein backgrounds.</p></div>
         <div data-th="deform"><h3>Deformed and noncommutative spaces</h3><p>Minimal length, noncommutative phase space, q-deformation and doubly special relativity.</p></div>
         <div data-th="stat"><h3>Statistical mechanics and information</h3><p>Thermal properties, superstatistics and Tsallis statistics; Shannon entropy and Fisher information.</p></div>
-        <div data-th="plasma"><h3>Plasma and atomic physics</h3><p>Ionization rates of He, Li and Be with non-Maxwellian distributions; Landau damping.</p></div>
+        <div data-th="plasma"><h3>Plasma and atomic physics</h3><p>Ionization rates of He, Li and Be with non-Maxwellian distributions; Landau damping; <a href="#plasma-network-spotlight">network-coupled suprathermal plasmas</a> and transport.</p></div>
         <div data-th="cond"><h3>Condensed matter</h3><p>Thermodynamics of graphene; charge transport in amorphous semiconductors.</p></div>
       </div>
       <div class="project" id="projects">
