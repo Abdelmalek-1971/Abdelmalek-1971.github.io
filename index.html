@@ -472,6 +472,12 @@ h2::after{content:'';display:block;width:44px;height:2px;background:var(--gold);
 .pc small{display:block;font-size:13px;line-height:1.4;color:var(--mut);white-space:nowrap}
 .pc b,#cross-database-metrics tfoot td.n{font-variant-numeric:lining-nums tabular-nums}
 @media(max-width:599px){.pub{grid-template-columns:minmax(0,1fr) 56px}.pub.com{grid-template-columns:minmax(0,1fr)}}
+
+.profile-intro{display:flex;align-items:center;gap:clamp(14px,2vw,24px)}
+.profile-photo{width:clamp(88px,10vw,145px);aspect-ratio:3/4;object-fit:cover;object-position:center 35%;border-radius:12px;border:1px solid var(--drule);flex-shrink:0}
+.profile-intro h1{font-size:clamp(36px,5vw,72px)}
+.ionlab-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;align-items:start}.ionlab-grid figure{margin:0}.ionlab-grid img{display:block;width:100%;height:auto;border-radius:9px;background:white}.ionlab-grid figcaption{font-size:13px;margin-top:8px}.ionlab-grid h3{color:var(--dink);margin:0 0 8px}.ionlab-grid li{margin-bottom:7px}.ionlab-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.ionlab-actions .btn{white-space:normal}.ionlab-note{font-size:13px;margin-top:14px}
+@media(max-width:760px){.ionlab-grid{grid-template-columns:1fr}} 
 </style>
 </head>
 <body>
@@ -481,6 +487,7 @@ h2::after{content:'';display:block;width:44px;height:2px;background:var(--gold);
   <ul id="section-nav">
     <li><a class="l" href="#biography">Biography · <span lang="ar" dir="rtl" style="margin-inline-start:5px">السيرة الذاتية</span></a></li>
     <li><a class="l" href="#research">Research</a></li>
+    <li><a class="l" href="#ionlab">IonLab</a></li>
     <li><a class="l" href="#distinctions">Distinctions</a></li>
     <li><a class="l" href="#doctorate">Doctorate</a></li>
     <li><a class="l" href="#supervision">PhD supervision</a></li>
@@ -498,7 +505,7 @@ h2::after{content:'';display:block;width:44px;height:2px;background:var(--gold);
   <div class="hg">
     <div class="ha">
       <p class="eyebrow">Academic portfolio &nbsp;·&nbsp; Theoretical physics</p>
-      <h1>Abdelmalek<br>Boumali</h1>
+      <div class="profile-intro"><img class="profile-photo" src="Abdelmalek_Boumali_Profile.webp" alt="Portrait of Prof. Abdelmalek Boumali" width="1087" height="1408"><h1>Abdelmalek<br>Boumali</h1></div>
       <p class="role">Professor of Physics</p>
       <p class="aff">Former Director, Laboratory of Applied and Theoretical Physics (until 2017)<br>Echahid Cheikh Larbi Tebessi University, Tébessa, Algeria</p>
     </div>
@@ -531,6 +538,15 @@ h2::after{content:'';display:block;width:44px;height:2px;background:var(--gold);
         <span class="sim-src">Animated workflow of the proposed experiment, a schematic rather than laboratory footage, for <a href="https://doi.org/10.1007/s10909-026-03376-w" rel="noopener">Boumali &amp; Jafari, <i>J. Low Temp. Phys.</i> 222, 46 (2026)</a>.<br><button type="button" class="specbtn" id="specbtn">Pause animation</button><button type="button" class="specbtn" id="simfull">Full screen</button></span></figcaption>
     </figure>
   </div>
+  <section class="plasma-spotlight" id="ionlab" aria-labelledby="ionlab-title">
+    <p class="spec-kicker">Research spotlight · Quantum simulation &amp; AI</p>
+    <h2 id="ionlab-title">SpectraRel IonLab — from theory to experimental design</h2>
+    <p>A proposed research platform for simulating relativistic quantum oscillators using trapped ions, branch-resolved spectroscopy and AI-assisted diagnostics. The following single-<sup>171</sup>Yb<sup>+</sup> apparatus is a complementary proposal, distinct from the calcium-ion workflow above.</p>
+    <div class="ionlab-grid">
+      <figure><a href="IonLab_Optical_Setup.webp" target="_blank" rel="noopener"><img src="IonLab_Optical_Setup.webp" alt="Proposed two-mode ytterbium ion optical apparatus with Raman beams, Paul trap, mode mixer and fluorescence detection" loading="lazy" width="1600" height="946"></a><figcaption>Proposed optical implementation of the two-mode Dirac oscillator. Select the diagram to enlarge it. Functional layout, not to scale.</figcaption></figure>
+      <div><h3>Interactive optical setup worksheet</h3><p>Explore planning parameters, ideal predictions, calibration checks and acquisition sequences for four proposed experiments:</p><ol><li>Two-mode Dirac oscillator and chirality analysis.</li><li>Ramsey spectroscopy of signed energy branches.</li><li>Blinded AI-assisted calibration and diagnostics.</li><li>Thermal-state preparation and population reconstruction.</li></ol><p>Adjust input frequencies and couplings, review predicted signals, and export the worksheet as CSV or the optical drawing as SVG.</p><div class="ionlab-actions"><a class="btn" href="IonLab_Setup_Worksheet.html" target="_blank" rel="noopener">Open interactive worksheet ↗</a><a class="btn" href="IonLab_Optical_Setup.webp" download>Download optical diagram</a><a class="btn" href="#email-box">Discuss research collaboration</a></div></div>
+    </div><p class="ionlab-note"><strong>Project status:</strong> Proposed experimental design and offline planning tool. Predictions are ideal; no equipment is connected and no experimental validation is claimed.</p>
+  </section>
   <section class="plasma-spotlight" id="plasma-network-spotlight" aria-labelledby="plasma-spotlight-title">
     <p class="spec-kicker">Research spotlight · Plasma physics and complex networks</p>
     <h2 id="plasma-spotlight-title">Network-coupled suprathermal plasmas</h2>
