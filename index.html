@@ -353,6 +353,10 @@ h2::after{content:'';display:block;width:44px;height:2px;background:var(--gold);
 .visit-totals span{display:inline-flex;align-items:baseline;gap:7px}
 .visit-totals b{color:var(--acc);font-size:19px;font-weight:600;font-variant-numeric:tabular-nums}
 .visit-totals span+span{border-inline-start:1px solid var(--drule);padding-inline-start:22px}
+
+.visit-totals .visit-email{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:36px;padding:5px 12px;border:1px solid var(--drule);border-radius:999px;color:var(--acc);background:#ffffff09;font-size:12px;font-weight:600;line-height:1.4;text-decoration:none;white-space:nowrap}
+.visit-totals .visit-email:hover{border-color:var(--acc);background:#ffffff14}
+.visit-totals .visit-email i{font-style:normal;font-size:17px;line-height:1}
 @media print{.visit-totals{display:none!important}}
 
 /* Voluntary academic guestbook */
@@ -530,6 +534,7 @@ h2::after{content:'';display:block;width:44px;height:2px;background:var(--gold);
         <span>Total visitors <b id="visits-total" title="All-time visit count">…</b></span>
         <span>Thesis downloads <b data-uses="thesis-download" title="Times the thesis PDF was opened from this website">…</b></span>
         <span>Publications opened <b data-uses="publication-open" title="Clicks from this website to an article page (DOI, arXiv or full text)">…</b></span>
+        <a id="visit-email" class="visit-email" href="mailto:abdelmalek.boumali@univ-tebessa.dz?subject=Website%20visitor%20counts&amp;body=Visitor%20counts%20are%20not%20available%20yet." title="Open an email draft with the displayed daily and total visitor counts" aria-label="Email today's and total visitor counts to Prof. Boumali"><i aria-hidden="true">✉</i> Email visitor counts</a>
       </div>
     </div>
     <figure class="spec">
@@ -1548,6 +1553,30 @@ run();
   }).formatToParts(new Date());
   const part = name => parts.find(p => p.type === name).value;
   const today = `${part('year')}-${part('month')}-${part('day')}`;
+  // Populate an email draft with the displayed GoatCounter figures. Nothing
+  // is sent automatically, and no API token or email service is required.
+  const emailLink = document.getElementById('visit-email');
+  const displayedCount = id => {
+    const value = document.getElementById(id)?.textContent.trim() || '';
+    return /^\d[\d,]*$/.test(value) ? value : 'Unavailable or not yet loaded';
+  };
+  function updateVisitEmail() {
+    const subject = '[Website] Visitor counts – ' + today;
+    const body = [
+      'Website: https://abdelmalek-1971.github.io/',
+      'Daily counter date (Algeria): ' + today,
+      '',
+      'Visitors today: ' + displayedCount('visits-today'),
+      'Total visitors: ' + displayedCount('visits-total'),
+      '',
+      'Source: displayed GoatCounter counts (the daily count starts at 01:00 Algeria time; figures may be cached).',
+    ].join('\r\n');
+    emailLink.href = 'mailto:abdelmalek.boumali@univ-tebessa.dz?subject='
+      + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  }
+  updateVisitEmail();
+  emailLink.addEventListener('click', updateVisitEmail);
+
   async function getCount(url) {
     const response = await fetch(url, {credentials: 'omit', cache: 'no-cache'});
     const data = await response.json().catch(() => null);
@@ -1577,6 +1606,7 @@ run();
       el.textContent = '…';
       el.title = 'Visit count currently unavailable';
     }
+    updateVisitEmail();
     if (start) return;
     EVENTS.forEach((name, i) => {
       for (const out of document.querySelectorAll(`[data-uses="${name}"]`)) {
