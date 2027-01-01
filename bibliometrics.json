@@ -3,11 +3,11 @@
   "orcid": "0000-0003-2552-0427",
   "sources": {
     "google_scholar": {
-      "citations": 2203,
-      "h_index": 29,
-      "recorded_on": "2026-12-31",
+      "citations": 2192,
+      "h_index": 28,
+      "recorded_on": "2027-01-01",
       "method": "api",
-      "retrieved_at": "2026-12-31T03:13:56Z"
+      "retrieved_at": "2027-01-01T03:23:37Z"
     },
     "researchgate": {
       "citations": 1962,
@@ -38,5 +38,5 @@
     "web_of_science": "not configured",
     "researchgate": "manual (no API)"
   },
-  "checked_at": "2026-12-31T03:13:56Z"
+  "checked_at": "2027-01-01T03:23:37Z"
 }
